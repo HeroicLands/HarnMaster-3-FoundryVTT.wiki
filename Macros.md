@@ -29,6 +29,7 @@ For instance, to get the SI you would access ```item.data.data.si```
       * description
       * convocation
       * effectiveMasteryLevel
+      * skillIndex
       * level
       * masteryLevel
       * source
