@@ -19,3 +19,19 @@ rollResult = an object with the following fields:
   notes: rendered notes
 ```
 For instance, to get the SI you would access ```item.data.data.si```
+
+# HarnMasterItem Object Structure
+* actor
+* data
+  * ItemData
+    * data - map
+      * notes
+      * description
+      * convocation
+      * effectiveMasteryLevel
+      * level
+      * masteryLevel
+      * source
+    * img
+    * name
+    * type
