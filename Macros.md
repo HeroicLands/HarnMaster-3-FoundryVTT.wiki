@@ -18,7 +18,9 @@ rollResult = an object with the following fields:
   description: textual description of roll success or failure,
   notes: rendered notes
 ```
-For instance, to get the SI you would access ```item.data.data.si```
+For instance, to get the SI you would access ```item.data.data.skillIndex```
+
+To find out what an object looks like, use ```console.log(item)```
 
 # HarnMasterItem Object Structure
 * actor
