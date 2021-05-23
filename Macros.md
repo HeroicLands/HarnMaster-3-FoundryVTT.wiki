@@ -6,7 +6,7 @@ actor = the actor who owns your item
 token = If you are a token, the token object for your actor
 speaker = the chat speaker (needed to output subsequent chat messages)
 item = the item where the macro has been defined
-rollResults = an object with the following fields:
+rollResult = an object with the following fields:
   title: Chat label for Roll,
   origTarget: Unmodified target value,
   modifier: Modifier added to origTarget value,
