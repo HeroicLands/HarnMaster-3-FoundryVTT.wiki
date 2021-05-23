@@ -1,5 +1,36 @@
-# Character Creation
+# Character Sheet
+* Make one of each type of character (character, creature, container)
+* Export character then re-import
+## Facade
+* Edit every editable field. Save & re-open. Check values
+## Profile
+* Check help icon on every header
+* Edit every editable field. Save & re-open. Check values
+* Add physical and psyche traits
+* Edit physical and psyche traits
+## Skills
+* Check help icon on every header
+* Filter skills
 * Make custom skill and skill formula
+* Test SDR
+    * Click the star should highlight
+    * click star again, should prompt
+    * Press all options
+    * Pass SDR and Fail SDR
+* Delete skill
+* Condition
+    * Adjust Condition, roll shock, check target (condition/5)
+    * Remove condition, roll shock, check target (avg(str, sta, will))
+## Combat
+* Check help icon on every header
+## Esoterics
+* Check help icon on every header
+## Gear
+* Check help icon on every header
+## Effects
+* Check help icon on every header
+
+
 
 # Gear and Encumbrance
 * Ensure PP calculated correctly
