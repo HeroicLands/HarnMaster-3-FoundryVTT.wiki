@@ -70,3 +70,40 @@ await ChatMessage.create({
     content: result
 }, {});
 ```
+
+# Complex spell macro
+This macro relies on Turn Alert which currently isn't working in 0.8, as well as TokenMagic.
+It does three things:
+1. Calls a GM-owned macro named 'Spell Fatigue' to increase the mage's fatigue
+1. Calls a GM-owned macro named 'Magic Shield' to apply a Token Magic effect on the currently selected token
+1. Calls TurnAlert to clear the TokenMagic effect
+
+```
+const spellFatigue = game.macros.find(m => m.name === "Spell Fatigue" && m.data.type === 'script' && !m.hasPlayerOwner); 
+if (spellFatigue) eval(spellFatigue.data.command);
+if (!spellFatigue) console.log("No GM macro named "Spell Fatigue" found")
+
+if (rollResult.isSuccess) {
+  console.log("Creating TokenMagic");
+  const magicShield = game.macros.find(m => m.name === "Magic Shield" && m.data.type === 'script' 
+&& !m.hasPlayerOwner); 
+  if (magicShield) eval(magicShield.data.command);
+  if (!magicShield) console.log("No GM macro named "Magic Shield" found")
+
+  console.log("Creating turn alert");
+  console.log(game.combat.turns);
+// get the turn id of the current combatant
+  const turnId = game.combat.turns.find(turn => turn.token._id === token.data._id)._id;
+  console.log(`turnId: ${turnId}`);
+  const roundNumber = 1;
+  const roundAbsolute = false;
+  const alertData = {
+    round: roundNumber,
+    roundAbsolute: roundAbsolute,
+    turnId: game.combat.combatant._id,
+    macro: "Remove TokenMagic"
+  }
+
+  TurnAlert.create(alertData);
+}
+```
