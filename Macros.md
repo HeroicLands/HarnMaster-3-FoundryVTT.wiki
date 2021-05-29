@@ -70,7 +70,35 @@ await ChatMessage.create({
     content: result
 }, {});
 ```
+# Magic Sword spell macro
+```
+console.log(actor);
+const spellFatigue = game.macros.find(m => m.name === "Spell Fatigue" && m.data.type === 'script' && !m.hasPlayerOwner); 
+if (spellFatigue) eval(spellFatigue.data.command);
+if (!spellFatigue) console.log("No GM macro named 'Spell Fatigue' found")
 
+if (rollResult.isSuccess) {
+  ae = 5;
+  if (rollResult.isCritical) ae = 10;
+  const activeEffectData = {
+    label: 'Magic Sword',
+    icon: 'icons/weapons/swords/sword-gold-holy.webp',
+    origin: actor.uuid,
+    duration: {startTurn: game.combat.data.turn,
+               startRound: game.combat.data.round,
+               rounds: 10},
+    'changes': [
+        {key: 'data.eph.meleeDMLMod', value: ae, mode: 2 },
+        {key: 'data.eph.meleeAMLMod', value: ae, mode: 2 }
+    ]
+  }
+
+  const result = await ActiveEffect.create(activeEffectData, {parent: actor});
+
+  if (result) console.log('Active Effect Created!');
+
+}
+```
 # Complex spell macro
 This macro relies on Turn Alert which currently isn't working in 0.8, as well as TokenMagic.
 It does three things:
