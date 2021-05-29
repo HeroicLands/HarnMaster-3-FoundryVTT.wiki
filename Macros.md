@@ -38,3 +38,35 @@ To find out what an object looks like, use ```console.log(item)```
     * img
     * name
     * type
+# Sample Macros
+## Increase fatigue when casting a spell
+```
+switch (rollResult.result) {
+ case 'CS':
+   fatigue = "0";
+   result = "Mage creates a perfect Form that costs no fatigue";
+   break;
+ case 'MS':
+   fatigue = "+1";
+   result = "Mage fine-tunes the form, causing fatigue";
+   break;
+ case 'MF':
+   fatigue = "+1";
+   result = "Mage creates a Form but it is not suited for the spell. Aborting the spell costs fatigue";
+   break;
+ case 'CF':
+   fatigue = "+2";
+   result = "The Principle is summoned into a faulty Form which could not be repaired. Optionally roll on critical spell failure table.";
+   break;
+ default:
+   fatigue = "0";
+   result = `Unknown roll result ${rollResult.result}`;
+}
+ 
+game.hm3.macros.changeFatigue(fatigue);
+await ChatMessage.create({
+    user: game.user._id,
+    speaker: speaker,
+    content: result
+}, {});
+```
