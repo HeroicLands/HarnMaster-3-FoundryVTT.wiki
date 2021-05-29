@@ -40,6 +40,9 @@ To find out what an object looks like, use ```console.log(item)```
     * type
 # Sample Macros
 ## Increase fatigue when casting a spell
+You can define this as a macro called 'Spell Fatigue' - other example macros below will use it.
+Note that you cannot use the 'execute macro' button because 'rollResult' is only defined when called from the HarnMaster system.
+
 ```
 switch (rollResult.result) {
  case 'CS':
