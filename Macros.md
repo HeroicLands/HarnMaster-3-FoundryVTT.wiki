@@ -38,6 +38,27 @@ To find out what an object looks like, use ```console.log(item)```
     * img
     * name
     * type
+# Common code snippets
+## Basic logging
+These commands will log the object parameters to the console (F12) and once in the console, you can expand attributes and explore the objects to find exactly what you need.
+```
+console.log(actor);
+console.log(token);
+console.log(speaker);
+console.log(item);
+console.log(rollResult);
+```
+## Get the targeted actor
+```
+const targets = game.user.targets;
+if (!targets?.size) {
+  ui.notifications.warn(`No targets selected, you must select exactly one target.`);
+  return null;
+} else if (targets.size > 1) {
+  ui.notifications.warn(`${targets} targets selected, you must select exactly one target.`);
+}
+const targetActor = Array.from(targets)[0].document._actor;
+```
 # Sample Macros
 ## Increase fatigue when casting a spell
 You can define this as a macro called 'Spell Fatigue' - other example macros below will use it.
@@ -75,8 +96,6 @@ await ChatMessage.create({
 ```
 # Magic Sword spell macro
 ```
-console.log(item);
-console.log(rollResult);
 // Find the target of the spell - if no target selected, "abort" the spell
 const spellName = rollResult.type.split("-")[1];
 const targets = game.user.targets;
