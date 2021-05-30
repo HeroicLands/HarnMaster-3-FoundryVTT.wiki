@@ -59,6 +59,15 @@ if (!targets?.size) {
 }
 const targetActor = Array.from(targets)[0].document._actor;
 ```
+## Call a pre-defined macro
+```
+const macroName = "Spell Fatigue"
+const macro = game.macros.find(m => m.name === macroName && m.data.type === 'script' && !m.hasPlayerOwner); 
+if (macro) 
+  eval(macro.data.command); 
+else 
+  ui.notifications.warn(`No GM macro named ${macroName} found`);
+```
 # Sample Macros
 ## Character Sheet - Macro for stumble/fumble/shock
 ```
