@@ -75,8 +75,10 @@ await ChatMessage.create({
 ```
 # Magic Sword spell macro
 ```
+console.log(item);
+console.log(rollResult);
 // Find the target of the spell - if no target selected, "abort" the spell
-const spellName = "Magic Sword";
+const spellName = rollResult.type.split("-")[1];
 const targets = game.user.targets;
 if (!targets?.size) {
   ui.notifications.warn(`No targets selected, you must select exactly one target, spell ${spellName} aborted.`);
@@ -91,7 +93,7 @@ const targetActor = Array.from(targets)[0].document._actor;
 // First, increase the spellcaster's fatigue according to the game's rules
 const spellFatigue = game.macros.find(m => m.name === "Spell Fatigue" && m.data.type === 'script' && !m.hasPlayerOwner); 
 if (spellFatigue) 
-  eval(spellFatigue.data.command) 
+  eval(spellFatigue.data.command); 
 else 
   ui.notifications.warn("No GM macro named 'Spell Fatigue' found")
 
@@ -106,7 +108,7 @@ if (rollResult.isSuccess) {
     ];
 
   // Now find out if this actor already has an Active Effect for this spell.
-  const ae = targetToken.effects.find(m => m.data.label === spellName);
+  const ae = targetActor.effects.find(m => m.data.label === spellName);
 
   if (ae) {
     // update the current active effect
