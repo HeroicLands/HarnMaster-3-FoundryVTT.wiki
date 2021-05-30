@@ -193,12 +193,12 @@ if (rollResult.isSuccess) {
   }
 }
 ```
-# Complex spell macro
+# Token Magic FX spell macro
 This macro relies on Turn Alert which currently isn't working in 0.8, as well as TokenMagic.
 It does three things:
 1. Calls a GM-owned macro named 'Spell Fatigue' to increase the mage's fatigue
 1. Calls a GM-owned macro named 'Magic Shield' to apply a Token Magic effect on the currently selected token
-1. Calls TurnAlert to clear the TokenMagic effect
+1. Calls TurnAlert to clear the TokenMagic effect (not working)
 
 ```
 const spellFatigue = game.macros.find(m => m.name === "Spell Fatigue" && m.data.type === 'script' && !m.hasPlayerOwner); 
