@@ -37,9 +37,12 @@
   * roll a damage ensure it works
   * roll an injury, ensure it works
 * Melee weapons
-** check automated attack
-** check assisted attack
-** check assisted defence
+  * check automated attack
+  * check assisted attack
+    * check each weapon aspect
+    * check AML
+  * check assisted defence
+    * check DML
 ## Esoterics
 * Check help icon on every header
 ## Gear
