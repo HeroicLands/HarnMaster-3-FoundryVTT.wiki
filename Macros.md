@@ -71,7 +71,6 @@ else
 # Sample Macros
 ## Character Sheet - Macro for stumble/fumble/shock
 ```
-console.log(actor);
 if (!rollResult.isSuccess) {
     switch (rollResult.type) {
         case "shock":
@@ -83,6 +82,7 @@ if (!rollResult.isSuccess) {
                 const result = await ActiveEffect.create(activeEffectData, { parent: actor });
                 result.setFlag("core", "statusId", "dead");
                 result.setFlag("core", "overlay", true);
+                token.combatant.update({ defeated : true });
             };
             break;
         case "stumble": {
