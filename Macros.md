@@ -141,7 +141,7 @@ if (rollResult.isSuccess) {
     // create a new Active Effect
     const activeEffectData = {
       label: spellName,
-      icon: 'icons/weapons/swords/sword-gold-holy.webp',
+      icon:  item.data.img,
       origin: targetActor.uuid,
       duration: {startTurn: game.combat.data.turn,
                  startRound: game.combat.data.round,
