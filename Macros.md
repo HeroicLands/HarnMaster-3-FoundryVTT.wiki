@@ -60,6 +60,41 @@ if (!targets?.size) {
 const targetActor = Array.from(targets)[0].document._actor;
 ```
 # Sample Macros
+## Character Sheet - Macro for stumble/fumble/shock
+```
+if (!rollResult.isSuccess) {
+  switch (rollResult.type) {
+    case "shock":
+      const activeEffectData = {
+        label: "Dead",
+        icon:  "icons/svg/skull.svg",
+      }
+      const result = await ActiveEffect.create(activeEffectData, {parent: actor});
+      result.setFlag("core", "statusId", "dead");
+      result.setFlag("core", "overlay", true);
+      break;
+    case "stumble":
+      const activeEffectData = {
+        label: "Stumble",
+        icon:  "systems/hm3/images/icons/svg/despair.svg",
+      }
+      const result = await ActiveEffect.create(activeEffectData, {parent: actor});
+      break;
+    case "fumble":
+      const activeEffectData = {
+        label: "Fumble",
+        icon:  "systems/hm3/images/icons/svg/cross-mark.svg",
+      }
+      const result = await ActiveEffect.create(activeEffectData, {parent: actor});
+      break;
+    default:
+      ui.notifications.warn(`Unknown rollResult type ${rollResult.type}`);
+      break;
+  }
+}
+if (rollResult.type === "shock" && !rollResult.isSuccess) {
+}
+```
 ## Increase fatigue when casting a spell
 You can define this as a macro called 'Spell Fatigue' - other example macros below will use it.
 Note that you cannot use the 'execute macro' button because 'rollResult' is only defined when called from the HarnMaster system.
