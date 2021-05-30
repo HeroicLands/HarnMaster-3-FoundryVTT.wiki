@@ -98,7 +98,7 @@ if (rollResult.type === "shock" && !rollResult.isSuccess) {
 ## Increase fatigue when casting a spell
 You can define this as a macro called 'Spell Fatigue' - other example macros below will use it.
 Note that you cannot use the 'execute macro' button because 'rollResult' is only defined when called from the HarnMaster system.
-
+You can adjust this macro to do spell fatigue according to your own house rules. E.g. you can check the spell level with item.level.
 ```
 switch (rollResult.result) {
  case 'CS':
@@ -130,6 +130,11 @@ await ChatMessage.create({
 }, {});
 ```
 # Magic Sword spell macro
+This is the most complex macro. It does several things
+1. checks that you have exactly one token targeted and gets the actor for that token
+1. increases the mage's fatigue according to the Spell Fatigue macro
+1. Looks for an existing Active Effect on the target named the same as the spell.
+1. Either creates a new Active Effect or re-activates an existing Active Effect.
 ```
 // Find the target of the spell - if no target selected, "abort" the spell
 const spellName = rollResult.type.split("-")[1];
