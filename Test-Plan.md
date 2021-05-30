@@ -43,6 +43,9 @@
     * check AML
   * check assisted defence
     * check DML
+* Missile weapons
+  * check automated combat with/without "track missile qty" enabled.
+  * check damage rolls for each distance
 ## Esoterics
 * Check help icon on every header
 ## Gear
