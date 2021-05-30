@@ -24,18 +24,18 @@
 ## Combat
 * Check help icon on every header
 * Check the calculations for each of the combat statistics
-** fatigue
-** initiative
-** dodge
-*** dodge below zero
-*** dodge above 100
-** encumberance
-** endurance
-** shock
-** stumble
-** fumble
-** roll a damage ensure it works
-** roll an injury, ensure it works
+  * fatigue
+  * initiative
+  * dodge
+    * dodge below zero
+    * dodge above 100
+  * encumbrance
+  * endurance
+  * shock
+  * stumble
+  * fumble
+  * roll a damage ensure it works
+  * roll an injury, ensure it works
 * Melee weapons
 ** check automated attack
 ** check assisted attack
