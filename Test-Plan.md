@@ -23,13 +23,29 @@
     * Remove condition, roll shock, check target (avg(str, sta, will))
 ## Combat
 * Check help icon on every header
+* Check the calculations for each of the combat statistics
+** fatigue
+** initiative
+** dodge
+*** dodge below zero
+*** dodge above 100
+** encumberance
+** endurance
+** shock
+** stumble
+** fumble
+** roll a damage ensure it works
+** roll an injury, ensure it works
+* Melee weapons
+** check automated attack
+** check assisted attack
+** check assisted defence
 ## Esoterics
 * Check help icon on every header
 ## Gear
 * Check help icon on every header
 ## Effects
 * Check help icon on every header
-
 
 
 # Gear and Encumbrance
