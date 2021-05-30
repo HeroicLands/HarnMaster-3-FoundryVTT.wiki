@@ -75,31 +75,61 @@ await ChatMessage.create({
 ```
 # Magic Sword spell macro
 ```
-console.log(actor);
+// Find the target of the spell - if no target selected, "abort" the spell
+const spellName = "Magic Sword";
+const targets = game.user.targets;
+if (!targets?.size) {
+  ui.notifications.warn(`No targets selected, you must select exactly one target, spell ${spellName} aborted.`);
+  return null;
+} else if (targets.size > 1) {
+  ui.notifications.warn(`${targets} targets selected, you must select exactly one target, spell ${spellName} aborted.`);
+}
+const targetActor = Array.from(targets)[0].document._actor;
+
+// We have a target, proceed with the spell mechanics.
+
+// First, increase the spellcaster's fatigue according to the game's rules
 const spellFatigue = game.macros.find(m => m.name === "Spell Fatigue" && m.data.type === 'script' && !m.hasPlayerOwner); 
-if (spellFatigue) eval(spellFatigue.data.command);
-if (!spellFatigue) console.log("No GM macro named 'Spell Fatigue' found")
+if (spellFatigue) 
+  eval(spellFatigue.data.command) 
+else 
+  ui.notifications.warn("No GM macro named 'Spell Fatigue' found")
 
+// Only proceed if we have a success
 if (rollResult.isSuccess) {
-  ae = 5;
-  if (rollResult.isCritical) ae = 10;
-  const activeEffectData = {
-    label: 'Magic Sword',
-    icon: 'icons/weapons/swords/sword-gold-holy.webp',
-    origin: actor.uuid,
-    duration: {startTurn: game.combat.data.turn,
-               startRound: game.combat.data.round,
-               rounds: 10},
-    'changes': [
-        {key: 'data.eph.meleeDMLMod', value: ae, mode: 2 },
-        {key: 'data.eph.meleeAMLMod', value: ae, mode: 2 }
-    ]
+  // Either add 5 or 10 to the ML of the target
+  let bonus = 5;
+  if (rollResult.isCritical) bonus = 10;
+  const changeData = [
+        {key: 'data.eph.meleeDMLMod', value: bonus, mode: 2 },
+        {key: 'data.eph.meleeAMLMod', value: bonus, mode: 2 }
+    ];
+
+  // Now find out if this actor already has an Active Effect for this spell.
+  const ae = targetToken.effects.find(m => m.data.label === spellName);
+
+  if (ae) {
+    // update the current active effect
+    const result = await ae.update({disabled: false, 
+                                    duration: {startTurn: game.combat.data.turn,
+                                    startRound: game.combat.data.round,
+                                    rounds: 10},
+                                   'changes': changeData});
+    if (result) console.log(`Active Effect ${spellName} activated!`);
+  } else {
+    // create a new Active Effect
+    const activeEffectData = {
+      label: spellName,
+      icon: 'icons/weapons/swords/sword-gold-holy.webp',
+      origin: targetActor.uuid,
+      duration: {startTurn: game.combat.data.turn,
+                 startRound: game.combat.data.round,
+                 rounds: 10},
+      'changes': changeData
+    }
+    const result = await ActiveEffect.create(activeEffectData, {parent: targetActor});
+    if (result) console.log(`Active Effect ${spellName} created!`);
   }
-
-  const result = await ActiveEffect.create(activeEffectData, {parent: actor});
-
-  if (result) console.log('Active Effect Created!');
-
 }
 ```
 # Complex spell macro
