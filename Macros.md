@@ -71,35 +71,76 @@ else
 # Sample Macros
 ## Character Sheet - Macro for stumble/fumble/shock
 ```
+console.log(actor);
 if (!rollResult.isSuccess) {
-  switch (rollResult.type) {
-    case "shock":
-      const activeEffectData = {
-        label: "Dead",
-        icon:  "icons/svg/skull.svg",
-      }
-      const result = await ActiveEffect.create(activeEffectData, {parent: actor});
-      result.setFlag("core", "statusId", "dead");
-      result.setFlag("core", "overlay", true);
-      break;
-    case "stumble":
-      const activeEffectData = {
-        label: "Stumble",
-        icon:  "systems/hm3/images/icons/svg/despair.svg",
-      }
-      const result = await ActiveEffect.create(activeEffectData, {parent: actor});
-      break;
-    case "fumble":
-      const activeEffectData = {
-        label: "Fumble",
-        icon:  "systems/hm3/images/icons/svg/cross-mark.svg",
-      }
-      const result = await ActiveEffect.create(activeEffectData, {parent: actor});
-      break;
-    default:
-      ui.notifications.warn(`Unknown rollResult type ${rollResult.type}`);
-      break;
-  }
+    switch (rollResult.type) {
+        case "shock":
+            if (!actor.effects.find(m => m.data.label === "Dead")) {
+                const activeEffectData = {
+                    label: "Dead",
+                    icon: "icons/svg/skull.svg",
+                }
+                const result = await ActiveEffect.create(activeEffectData, { parent: actor });
+                result.setFlag("core", "statusId", "dead");
+                result.setFlag("core", "overlay", true);
+            };
+            break;
+        case "stumble": {
+            const ae = actor.effects.find(m => m.data.label === "Restrained");
+            if (ae) {
+                const result = await ae.update({
+                    disabled: false,
+                    duration: {
+                        startTurn: game.combat.data.turn,
+                        startRound: game.combat.data.round,
+                        rounds: 1
+                    }
+                });
+            } else {
+                const activeEffectData = {
+                    label: "Restrained",
+                    icon: "icons/svg/net.svg",
+                    duration: {
+                        startTurn: game.combat.data.turn,
+                        startRound: game.combat.data.round,
+                        rounds: 1
+                    }
+                }
+                const result = await ActiveEffect.create(activeEffectData, { parent: actor });
+                result.setFlag("core", "statusId", "restrain");
+            }
+        };
+            break;
+        case "fumble": {
+            const ae = actor.effects.find(m => m.data.label === "Fumble");
+            if (ae) {
+                const result = await ae.update({
+                    disabled: false,
+                    duration: {
+                        startTurn: game.combat.data.turn,
+                        startRound: game.combat.data.round,
+                        rounds: 1
+                    }
+                })
+            } else {
+                const activeEffectData = {
+                    label: "Fumble",
+                    icon: "icons/commodities/metal/fragments-sword-steel.webp",
+                    duration: {
+                        startTurn: game.combat.data.turn,
+                        startRound: game.combat.data.round,
+                        rounds: 1
+                    },
+                    changes: []
+                }
+                const result = await ActiveEffect.create(activeEffectData, { parent: actor });
+            };
+        }
+            break;
+        default:
+            ui.notifications.warn(`Unknown rollResult type ${rollResult.type}`);
+            break;
+    }
 }
 ```
 ## Increase fatigue when casting a spell
