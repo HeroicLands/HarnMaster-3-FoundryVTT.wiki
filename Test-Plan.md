@@ -25,14 +25,14 @@
 * Check help icon on every header
 * Check the calculations for each of the combat statistics
   * fatigue
-  * initiative
+  * initiative - should match Initiative skill
   * dodge
     * dodge below zero
     * dodge above 100
-  * encumbrance
-  * endurance
-  * shock
-  * stumble
+  * encumbrance - Gear total weight / endurance
+  * endurance - avg of STR,STA,WIL ..OR.. Condition/5
+  * shock - target = endurance
+  * stumble - target = 
   * fumble
   * roll a damage ensure it works
   * roll an injury, ensure it works
@@ -62,6 +62,12 @@
 # Combat
 * Create multiple actors on scene
 ## Melee Combat
+* Weapon Damage optional rule
+  * enable it
+  * set WQ very low on *attacking* weapon
+  * attack with that weapon and block, giving blocker advantage
+  * weapon should break
+  * weapon should become unequipped.
 * DTA - Ensure attacker and target are correct
 * Dodge - Cover all results of attack chart
     * CS/CS CS/MS CS/MF CS/CF
