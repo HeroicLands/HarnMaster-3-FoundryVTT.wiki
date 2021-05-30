@@ -61,7 +61,7 @@ const targetActor = Array.from(targets)[0].document._actor;
 ```
 ## Call a pre-defined macro
 ```
-const macroName = "Spell Fatigue"
+const macroName = "Spell Fatigue";
 const macro = game.macros.find(m => m.name === macroName && m.data.type === 'script' && !m.hasPlayerOwner); 
 if (macro) 
   eval(macro.data.command); 
@@ -100,8 +100,6 @@ if (!rollResult.isSuccess) {
       ui.notifications.warn(`Unknown rollResult type ${rollResult.type}`);
       break;
   }
-}
-if (rollResult.type === "shock" && !rollResult.isSuccess) {
 }
 ```
 ## Increase fatigue when casting a spell
