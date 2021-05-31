@@ -59,21 +59,21 @@ In addition, hook macros include an `args` variable containing additional inform
 
 | Hook | `args[0]` | `args[1]` | `args[2]` | `args[3]` |
 |---|---|---|---|---|
-| hm3.onSkillRoll | stdRollData | result | actor | item |
-| hm3.onSpellRoll | stdRollData | result | actor | item |
-| hm3.onInvocationRoll | stdRollData | result | actor | item |
-| hm3.onPsionicsRoll | stdRollData | result | actor | item |
-| hm3.onAbilityRollD6 | stdRollData | result | actor | |
-| hm3.onAbilityRollD100 | stdRollData | result | actor | |
-| hm3.onDamageRoll | rollData | result | actor | |
-| hm3.onMissileDamageRoll | rollData | result | actor | |
-| hm3.onWeaponAttackRoll | stdRollData | result | actor | item |
-| hm3.onWeaponDefendRoll | tdRollData | result | actor | item |
-| hm3.onMissileAttackRoll | rollData | result | actor | item |
-| hm3.onInjuryRoll | rollData | result | actor | |
-| hm3.onHealingRoll | stdRollData | result | actor | item |
-| hm3.onDodgeRoll | stdRollData | result | actor | |
-| hm3.onShockRoll | stdRollData | result | actor | |
-| hm3.onStumbleRoll | stdRollData | result | actor | |
-| hm3.onFumbleRoll | stdRollData | result | actor | |
-| hm3.onDamageRoll | rollData | result | actor | |
+| hm3.onSkillRoll | rollData | rollResult | actor | item |
+| hm3.onSpellRoll | rollData | rollResult | actor | item |
+| hm3.onInvocationRoll | rollData | rollResult | actor | item |
+| hm3.onPsionicsRoll | rollData | rollResult | actor | item |
+| hm3.onAbilityRollD6 | rollData | rollResult | actor | |
+| hm3.onAbilityRollD100 | rollData | rollResult | actor | |
+| hm3.onDamageRoll | rollData | rollResult | actor | |
+| hm3.onMissileDamageRoll | rollData | rollResult | actor | |
+| hm3.onWeaponAttackRoll | rollData | rollResult | actor | item |
+| hm3.onWeaponDefendRoll | rollData | rollResult | actor | item |
+| hm3.onMissileAttackRoll | rollData | rollResult | actor | item |
+| hm3.onInjuryRoll | rollData | rollResult | actor | |
+| hm3.onHealingRoll | rollData | rollResult | actor | item |
+| hm3.onDodgeRoll | rollData | rollResult | actor | |
+| hm3.onShockRoll | rollData | rollResult | actor | |
+| hm3.onStumbleRoll | rollData | rollResult | actor | |
+| hm3.onFumbleRoll | rollData | rollResult | actor | |
+| hm3.onDamageRoll | rollData | rollResult | actor | |
