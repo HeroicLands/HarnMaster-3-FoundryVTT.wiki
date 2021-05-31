@@ -6,10 +6,16 @@ Many parts of the character sheet consist of clickable fields that will perform 
 
 All rolls appear in the chat window.  See the "Dice Rolls" section below for more details.
 
-## Header
+## Facade Tab (and Header)
 
-The header of the character sheet is always displayed.  This contains overall information, including name, current physical and universal penalties, Endurance (with a bar indicating how current endurance relates to maximum endurance), and move (base and effective).
+The facade tab provides information that is viewable by anyone encountering your character.  It contains a character portrait, information about your character that would be readily apparent (size, hair color, eye color, physical traits, mannerisms, etc.).
 
+The header of the character sheet is always displayed.  This contains overall information, including name, current physical and universal penalties, Shock Index (with a bar), and move (base and effective).
+
+Shock Index represents the likelihood of succeeding on your next Shock Roll; this is an indication of health.  A Shock Index of 100% indicates no chance of failure on the next shock roll, so you are in good health.
+
+
+![Facade Tab](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/master/images/help/facade-and-header-tab.jpg)
 ## Profile Tab
 ![Profile Tab](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/master/images/help/profile-tab.jpg)
 
@@ -18,7 +24,7 @@ The Profile tab contains general information about your character.  This include
 Each ability stat contains the base ability (in small numbers) and the effective ability (in large numbers, representing the ability after penalties have been applied). There are also two clickable dice icons: one for a d6 roll, and the other for a d100 roll.
 
 ## Skills Tab
-![Skills Tab](https://casualinsight.com/wp-content/uploads/2020/11/FVTT_HM3_Skills.jpg)
+![Skills Tab](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/master/images/help/skills-tab.jpg)
 
 The skills tab displays all of the skills for the character, separated by skill type, including skill base, mastery level, and effective mastery level (after physical penalty and universal penalty have been applied).  Skill rolls can be performed by clicking the icon to the left of the skill name.
 
@@ -57,7 +63,7 @@ This formula indicates:
 Valid ability identifiers are: `@str`, `@sta`, `@dex`, `@agl`, `@int`, `@aur`, `@wil`, `@eye`, `@hrg`, `@sml`, `@voi`, `@cml`, and `@mor`.
 
 ## Combat Tab
-![Skills Tab](https://casualinsight.com/wp-content/uploads/2020/11/FVTT_HM3_Combat.jpg)
+![Skills Tab](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/master/images/help/combat-tab.jpg)
 
 At the top of the combat tab are a set of combat statistics, as well as clickable items that allow for common die rolls. _Note: Damage roll here is a generic roll, not specific to any weapon; use the weapon-specific damage in preference to this._
 
@@ -95,7 +101,7 @@ If a piece of armor is entered into the Gear tab, and marked as "equipped", area
 For any locations where no "automatic" armor is covering, those areas may be modified manually.  Therefore, to specify the Skull area manually, you must ensure that there is no equipped armor in the Gear section that is set to cover the Skull area.
 
 ## Esoterics Tab
-![Skills Tab](https://casualinsight.com/wp-content/uploads/2020/11/FVTT_HM3_Esoterics.jpg)
+![Skills Tab](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/master/images/help/esoterics-tab.jpg)
 
 While the skills tab records the convocational and ritual skills for the character, this tab records the spells and/or ritual invocations usable by the character.  The icon to the right of the spell and/or invocation name is clickable to perform a casting roll.
 
@@ -104,13 +110,21 @@ The EML here takes into account spell level or invocation circle, as well as the
 Psionics are also tracked on this page.
 
 ## Gear Tab
-![Skills Tab](https://casualinsight.com/wp-content/uploads/2020/11/FVTT_HM3_Gear.jpg)
+![Skills Tab](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/master/images/help/gear-tab.jpg)
 
 This tab records all of the carried items on the character with the exception of weapons (which are recorded on the combat tab).  Most importatly here is the armor section.  The armor section lists all of the armor and other clothing worn by the character.  For details, see the next section.
 
 Each piece of armor (and misc. items) have two extra toggles: equipped and carried.  The equipped toggle indicates whether the armor is being worn (vs. carried in a sack or backpack).  The carried toggle indicates whether the item is being physically carried by the character (vs. on a horse, on the ground, in a cart, etc.).  The carried toggle will affect load calculations and therefore penalties.
 
 Obviously, if an item is not carried it cannot be equipped, so items are automatically unequipped if they are not carried.
+
+## Macro Tab
+
+![Macro Tab](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/master/images/help/macro-tab.jpg)
+
+## Effects Tab
+
+![Effects Tab](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/master/images/help/effects-tab.jpg)
 
 ### Armor Gear Dialog
 ![Skills Tab](https://casualinsight.com/wp-content/uploads/2020/11/FVTT_HM3_Skills.jpg)
@@ -126,7 +140,7 @@ There are a number of rolls performed by this system.  Most rolls are self-expla
 ### Attack/Defense Rolls
 ![Attack-Defense Chat](https://casualinsight.com/wp-content/uploads/2020/11/FVTT_HM3_AtkDef_Rolls.jpg)
 
-When an attack roll is made, a entry is posted to the chat window specifying the weapon, any modifiers, and the result.
+When an attack roll is made, an entry is posted to the chat window specifying the weapon, any modifiers, and the result.
 
 The defender then performs a defense roll, specifying the type of defense and any modifiers, which then shows the result.
 
