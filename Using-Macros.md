@@ -8,13 +8,16 @@ Whenever there is a dice roll, the results of that dice roll are available via t
 | Element | Description |
 |---|---|
 | `type` | Roll type (see below) |
-| `target` | The target value for success (a result greater than this is failure) |
+| `title` | Human readable title for the roll |
+| `origTarget` | The original target value for success (before modifier)
 | `modifier` | The modifier (if any) to the dice roll |
+| `modifiedTarget` | The target value after modifiers applied |
+| `rollValue` | The total value that was rolled |
 | `isCritical` | Indicates whether the roll was a critical |
 | `isSuccess` | Indicates whether the roll succeeded |
+| `result` | `CS` (Critical Success), `MS` (Moderate Success), `MF` (Moderate Failure), `CF` (Critical Failure)
 | `description` | A textual description of the result |
-| `rollObj.total` | The actual value of all dice rolled plus modifier |
-| `rollObj.result` | The arithmetic expression after rolls have been evaluated |
+| `notes` | The rendered notes string after all variables have been evaluated |
 
 ## Item Macros
 Each skill, psionic talent, spell, and ritual invocation has a "Macro" tab in its detail page.  This tab allows you to enter in a macro that will be run when that item is clicked (e.g., a Skill Roll, or a Spell Roll).  Each macro will have access to a number of variables:
