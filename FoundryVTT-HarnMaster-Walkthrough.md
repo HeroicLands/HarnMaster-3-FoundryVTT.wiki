@@ -122,6 +122,10 @@ Obviously, if an item is not carried it cannot be equipped, so items are automat
 
 ![Macro Tab](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/master/images/help/macro-tab.jpg)
 
+For information about how to use macros, see [[Using Macros]].
+
+For some example macros, see [[Example Macros]].
+
 ## Effects Tab
 
 ![Effects Tab](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/master/images/help/effects-tab.jpg)
