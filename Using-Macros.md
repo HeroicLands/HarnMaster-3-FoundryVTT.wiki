@@ -66,7 +66,7 @@ Then you can refer to `rollResult` and `item` variables instead of having to rem
 
 **NOTE:** _You should not rely on the `speaker` variable that has been pre-set; it may not represent the correct actor/token._ Instead, it is recommended that you include something like the following in your script if you need access to the speaker:
 
-        speaker = ChatMessage.toSpeaker({actor: actor, token: token});
+        speaker = ChatMessage.getSpeaker({actor: actor, token: token});
 
 ## Actor Macros
 Each actor has a "Macro" tab.  This tab allows you to enter in a macro that will be run when any of a variety of rolls are made; specifically, Shock Roll, Stumble Roll, or Fumble Roll.
@@ -89,7 +89,7 @@ Then you can refer to the `rollResult` variable instead of having to remember th
 
 **NOTE:** _You should not rely on the `speaker` variable that has been pre-set; it may not represent the correct actor/token._ Instead, it is recommended that you include something like the following in your script if you need access to the speaker:
 
-    speaker = ChatMessage.toSpeaker({actor: actor, token: token});
+    speaker = ChatMessage.getSpeaker({actor: actor, token: token});
 
 ## Post-roll Hook Macros
 
