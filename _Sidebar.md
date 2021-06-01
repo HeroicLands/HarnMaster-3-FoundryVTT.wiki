@@ -1,4 +1,4 @@
-* [[Documentation|System Help]] - Top Level System Documentation
+* [[Documentation|System Help]]
 * [[Walkthrough|FoundryVTT HarnMaster Walkthrough]]
 
 ## Macros
