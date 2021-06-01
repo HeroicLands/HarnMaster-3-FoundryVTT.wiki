@@ -19,6 +19,30 @@ Whenever there is a dice roll, the results of that dice roll are available via t
 | `description` | A textual description of the result |
 | `notes` | The rendered notes string after all variables have been evaluated |
 
+# Advanced Macros
+
+While it is possible to do simple actions without detailed knowledge of Foundry VTT, most significant macros require some understanding of the methods and data structures available via Foundry VTT.  For this, it is recommended you review the [Foundry VTT API](https://foundryvtt.com/api/).
+
+In particular, the following are helpful:
+* [Actor class](https://foundryvtt.com/api/Actor.html)
+* [Item class](https://foundryvtt.com/api/Item.html)
+* [ChatMessage class](https://foundryvtt.com/api/ChatMessage.html)
+* [Dialog class](https://foundryvtt.com/api/Dialog.html) - In particular, `Dialog.prompt()` and `Dialog.confirm()` are very useful
+* `actor.type` provides the type of actor (`character`, `creature`, or `container`)
+* `actor.name` provides the name of the actor
+* `actor.data.data` contains all of the data associated with the actor, such as ability scores and everything located in the data model from `template.json`
+* `item.type` provides the type of item (`skill`, `spell`, `invocation`, `psionic`, `weapongear`, `containergear`, `missilegear`, `armorgear`, `miscgear`, `injury`, `armorlocation`, `trait`)
+* `item.name` provides the name of the item
+* `item.data.data` contains all of the data associated with the item, such as `effectiveMasteryLevel` and other fields
+
+Going into the details of how to write macros is beyond the scope of this page, but you can find more assistance in writing macros on the Foundry VTT discord.
+
+# Macro Types
+There are three basic types of macros:
+* Item Macros - These are macros specific to a particular skill, spell, psionic talent, or ritual invocation, and activate when a roll is made.
+* Actor Macro - This macro is run whenever a Stumble Roll, Fumble Roll, or Shock Roll occurs on the character or creature where the macro is placed.
+* Hook Macros - These macros are run when a particular type of event occurs, such as a Shock Roll (regardless of which character actually performs the roll).  These are useful as "generic" macros for actions you want to occur the same way across all characters or creatures.
+
 ## Item Macros
 Each skill, psionic talent, spell, and ritual invocation has a "Macro" tab in its detail page.  This tab allows you to enter in a macro that will be run when that item is clicked (e.g., a Skill Roll, or a Spell Roll).  Each macro will have access to a number of variables:
 
