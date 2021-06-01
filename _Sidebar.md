@@ -1,9 +1,9 @@
 * [[Documentation|System Help]] - Top Level System Documentation
 * [[Walkthrough|FoundryVTT HarnMaster Walkthrough]]
 
-# Macros
+## Macros
 * [[Example Macros]]
 * [[Using Macros]]
 
-# Implementation
+## Implementation
 * [[Test Plan]]
