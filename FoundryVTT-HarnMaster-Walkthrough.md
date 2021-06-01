@@ -127,7 +127,7 @@ Obviously, if an item is not carried it cannot be equipped, so items are automat
 ![Effects Tab](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/master/images/help/effects-tab.jpg)
 
 ### Armor Gear Dialog
-![Skills Tab](https://casualinsight.com/wp-content/uploads/2020/11/FVTT_HM3_Skills.jpg)
+
 
 The Armor Gear dialog provides details of a specific piece of armor.  You may specify the protective value of the armor, and the locations where that armor is protecting/covering.
 
@@ -138,7 +138,7 @@ Any equipped armor will provide its protective values automatically to all locat
 There are a number of rolls performed by this system.  Most rolls are self-explanatory, usually a d100 roll which can end in Critical Success, Moderate Success, Moderate Failure, or Critical Failure.  d6 rolls are normally only Success or Failure (no criticals).
 
 ### Attack/Defense Rolls
-![Attack-Defense Chat](https://casualinsight.com/wp-content/uploads/2020/11/FVTT_HM3_AtkDef_Rolls.jpg)
+![Attack-Defense Chat](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/master/images/help/chat-atkdef-rolls.jpg)
 
 When an attack roll is made, an entry is posted to the chat window specifying the weapon, any modifiers, and the result.
 
@@ -147,7 +147,7 @@ The defender then performs a defense roll, specifying the type of defense and an
 The players will have to consult the H&acirc;rnMaster combat tables for the results of success or failure.
 
 ### Damage/Injury Rolls
-![Damage-Injury Chat](https://casualinsight.com/wp-content/uploads/2020/11/FVTT_HM3_DmgInjury_Rolls.jpg)
+![Damage-Injury Chat](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/master/images/help/chat-dmginjury-rolls.jpg)
 
 Once the HarnMaster combat tables indicate that an attack succeeds, the attacker performs a damage roll.  This will request the number of dice, the damage aspect (blunt, edged, piercing, or fire), and any additional modifiers.  The result will then be displayed.
 
