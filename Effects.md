@@ -35,37 +35,37 @@ For every effect, you can choose an appropriate "mode".  The useful modes are:
 ## Available Effects
 The following effects are availble:
 
-* Melee Attack - This provides a modifier to the AML of all melee attacks.
-* Melee Defense - This provides a modifier to the DML of all melee defenses.
-* Missile Attack - This provides a modifier to the AML of all missile attacks.
-* Outnumbered - The number of opponents attacking the character/creature.
-* Weapon Attack ML - _Only applicable when applied to a specific weapon_; modifies its AML
-* Weapon Defense ML - _Only applicable when applied to a specific weapon_; modifies its DML
-* Communication Skills EML - Modifies the EML of all Communication Skills
-* Physical Skills EML - Modifies the EML of all Physical Skills
-* Combat Skills EML - Modifies the EML of all Combat Skills
-* Craft Skills EML - Modifies the EML of all Craft Skills
-* Ritual Skills EML - Modifies the EML of all Ritual Skills (All dieties are affected equally)
-* Magic Skills EML - Modifies the EML of all Magic Skills (All convocations are affected equally)
-* Psionic Talents EML - Modifies the EML of all Psionic Talents
-* Universal Penalty - Modifies the Universal Penalty directly
-* Physical Penalty - Modifies the Physical Penalty directly
-* Fatigue - Modifies the effective fatigue, or level of physical exhaustion
-* Encumbrance - Modifies the effective encumbrance, or penalty for carrying heavy loads
-* Endurance - Modifies the effective endurance, or innate constitution of the character
-* Injury Level - Modifies the total Injury Level (not the IL of individual injuries)
-* Move - Modified the effective movement rate
-* Effective Ability Scores - Each of the ability scores may be chosen; the effect will modify the effective score
-** Strength
-** Stamina
-** Dexterity
-** Agility
-** Eyesight
-** Hearing
-** Smell
-** Voice
-** Intelligence
-** Will
-** Aura
-** Morality
-** Comelines
+* **Melee Attack:** This provides a modifier to the AML of all melee attacks.
+* **Melee Defense:** This provides a modifier to the DML of all melee defenses.
+* **Missile Attack:** This provides a modifier to the AML of all missile attacks.
+* **Outnumbered:** The number of opponents attacking the character/creature.
+* **Weapon Attack ML:** _Only applicable when applied to a specific weapon_; modifies its AML
+* **Weapon Defense ML:** _Only applicable when applied to a specific weapon_; modifies its DML
+* **Communication Skills EML:** Modifies the EML of all Communication Skills
+* **Physical Skills EML:** Modifies the EML of all Physical Skills
+* **Combat Skills EML:** Modifies the EML of all Combat Skills
+* **Craft Skills EML:** Modifies the EML of all Craft Skills
+* **Ritual Skills EML:** Modifies the EML of all Ritual Skills (All dieties are affected equally)
+* **Magic Skills EML:** Modifies the EML of all Magic Skills (All convocations are affected equally)
+* **Psionic Talents EML:** Modifies the EML of all Psionic Talents
+* **Universal Penalty:** Modifies the Universal Penalty directly
+* **Physical Penalty:** Modifies the Physical Penalty directly
+* **Fatigue:** Modifies the effective fatigue, or level of physical exhaustion
+* **Encumbrance:** Modifies the effective encumbrance, or penalty for carrying heavy loads
+* **Endurance:** Modifies the effective endurance, or innate constitution of the character
+* **Injury Level:** Modifies the total Injury Level (not the IL of individual injuries)
+* **Move:** Modified the effective movement rate
+* **Effective Ability Scores:** Each of the ability scores may be chosen; the effect will modify the effective score
+  * Strength
+  * Stamina
+  * Dexterity
+  * Agility
+  * Eyesight
+  * Hearing
+  * Smell
+  * Voice
+  * Intelligence
+  * Will
+  * Aura
+  * Morality
+  * Comelines
