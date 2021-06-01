@@ -30,7 +30,7 @@ Some physical traits may have an effect on a character, such as modifying an abi
 
 Note that Effects cannot be added or edited from the edit trait dialog. To create a trait with an effect, you have to create the trait in the Items Sidebar, then drag and drop it onto the character.
 
-##Psyche Traits
+## Psyche Traits
 
 Psyche traits are any mental aspects of the character which you want to record. 
 
