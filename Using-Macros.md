@@ -108,7 +108,7 @@ All hook macros include the following variables:
 In addition, hook macros include an `args` variable containing additional information.
 
 | Hook | `args[0]` | `args[1]` | `args[2]` |
-|---|---|---|---|---|
+|---|---|---|---|
 | hm3.onSkillRoll | rollResult | rollData | item |
 | hm3.onSpellRoll | rollResult | rollData | item |
 | hm3.onInvocationRoll | rollResult | rollData | item |
