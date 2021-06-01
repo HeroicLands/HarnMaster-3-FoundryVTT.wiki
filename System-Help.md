@@ -15,7 +15,7 @@ The three actors that are defined are:
 * **Creatures:** These represent non-human-like beings such as horses, some Ivashu (e.g., Vlasta), and other such beings. These creatures differ from the human-like creatures in that they generally do not have the same humanoid hit-locations, don't use magic spells (although they might use Psionics), etc. See [[Creature|Creature Actor]] for more information.
 * **Containers:** These model real-world objects that can contain items: some obvious containers would be chests or large sacks, but less obvious would be a store (which is a sort of container of items) or vehicles (such as a wagon or cart). Note that although a horse carries items as well, it would be better modeled as a creature. A container differs from other actors because it has no abilities, skills, or any other characteristics other than the ability to contain items. Note that these differ from on-person containers because they have existence separate from other characters or creatures. See [[Container|Container Actor]] for more information.
 
-###Items
+### Items
 Items represent physical objects or features within the game.  All items, with the exception of Injuries and Armor Locations, may have Effects associated with them.  See [[Effect|Actor Effects]] for more information.
 
 The following items are defined:
