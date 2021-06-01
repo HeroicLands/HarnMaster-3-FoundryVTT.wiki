@@ -52,21 +52,17 @@ Each skill, psionic talent, spell, and ritual invocation has a "Macro" tab in it
 | `args[1]` | "Roll Data": The information passed to the roll before the roll was performed
 | `args[2]` | The item that the roll was made for |
 | `actor` | The actor the item belongs to |
-| `token` | If the actor is a token on the canvas, this will be non-null |
-| `speaker` | The "speaker" object (used for sending chat messages) **NOTE Cautions Below.** |
-| `character` | The controlled character |
 
-In order to increase ease of use with these types of macros, you can optionally place the following lines at the top of your Item macros:
+Note that although the `token`, `speaker`, and `character` variables are automatically provided as well, you should not trust them to be correct for these macros.  Instead, it is recommended to use the following code at the top of your macro instead:
 
     const rollResult = args[0];
     const rollData = args[1];
     const item = args[2];
+    token = actor?.isToken ? actor.token : null;
+    speaker = ChatMessage.getSpeaker({actor: actor, token: token});
+    character = game.user.character;
 
-Then you can refer to `rollResult` and `item` variables instead of having to remember which array index they are in.
-
-**NOTE:** _You should not rely on the `speaker` variable that has been pre-set; it may not represent the correct actor/token._ Instead, it is recommended that you include something like the following in your script if you need access to the speaker:
-
-        speaker = ChatMessage.getSpeaker({actor: actor, token: token});
+Then you can refer to `rollResult`, `rollData`, and `item` variables instead of having to remember which array index they are in, and `token`, `speaker`, and `character` will all be set correctly.
 
 ## Actor Macros
 Each actor has a "Macro" tab.  This tab allows you to enter in a macro that will be run when any of a variety of rolls are made; specifically, Shock Roll, Stumble Roll, or Fumble Roll.
@@ -80,16 +76,15 @@ Each actor has a "Macro" tab.  This tab allows you to enter in a macro that will
 | `speaker` | The "speaker" object (used for sending chat messages). **NOTE Cautions Below.**|
 | `character` | The controlled character |
 
-In order to increase ease of use with these types of macros, you can optionally place the following lines at the top of your Actor macro:
+Note that although the `token`, `speaker`, and `character` variables are automatically provided as well, you should not trust them to be correct for these macros.  Instead, it is recommended to use the following code at the top of your macro instead:
 
     const rollResult = args[0];
     const rollData = args[1];
-
-Then you can refer to the `rollResult` variable instead of having to remember the array index.
-
-**NOTE:** _You should not rely on the `speaker` variable that has been pre-set; it may not represent the correct actor/token._ Instead, it is recommended that you include something like the following in your script if you need access to the speaker:
-
+    token = actor?.isToken ? actor.token : null;
     speaker = ChatMessage.getSpeaker({actor: actor, token: token});
+    character = game.user.character;
+
+Then you can refer to `rollResult` and `rollData` variables instead of having to remember which array index they are in, and `token`, `speaker`, and `character` will all be set correctly.
 
 ## Post-roll Hook Macros
 
