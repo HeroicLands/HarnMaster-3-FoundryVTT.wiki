@@ -16,7 +16,7 @@ The three actors that are defined are:
 * **Containers:** These model real-world objects that can contain items: some obvious containers would be chests or large sacks, but less obvious would be a store (which is a sort of container of items) or vehicles (such as a wagon or cart). Note that although a horse carries items as well, it would be better modeled as a creature. A container differs from other actors because it has no abilities, skills, or any other characteristics other than the ability to contain items. Note that these differ from on-person containers because they have existence separate from other characters or creatures. See [[Container|Container Actor]] for more information.
 
 ### Items
-Items represent physical objects or features within the game.  All items, with the exception of Injuries and Armor Locations, may have Effects associated with them.  See [[Effect|Actor Effects]] for more information.
+Items represent physical objects or features within the game.  All items, with the exception of Injuries and Armor Locations, may have Effects associated with them.  See [[Effect|Effects]] for more information.
 
 The following items are defined:
 
