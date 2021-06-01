@@ -55,17 +55,17 @@ The following effects are availble:
 * **Endurance:** Modifies the effective endurance, or innate constitution of the character
 * **Injury Level:** Modifies the total Injury Level (not the IL of individual injuries)
 * **Move:** Modified the effective movement rate
-* **Effective Ability Scores:** Each of the ability scores may be chosen; the effect will modify the effective score
-  * Strength
-  * Stamina
-  * Dexterity
-  * Agility
-  * Eyesight
-  * Hearing
-  * Smell
-  * Voice
-  * Intelligence
-  * Will
-  * Aura
-  * Morality
-  * Comelines
+* Effective Ability Scores: Each of the ability scores may be chosen; the effect will modify the effective score
+  * **Strength**
+  * **Stamina**
+  * **Dexterity**
+  * **Agility**
+  * **Eyesight**
+  * **Hearing**
+  * **Smell**
+  * **Voice**
+  * **Intelligence**
+  * **Will**
+  * **Aura**
+  * **Morality**
+  * **Comelines**
