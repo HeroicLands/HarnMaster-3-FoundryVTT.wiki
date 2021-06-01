@@ -1,3 +1,4 @@
+![Skills Tab](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/master/images/help/skills-tab.jpg)
 The heart and soul of HarnMaster characters and creatures are their skills, and this tab is where those skills are recorded.
 
 ## Filter Bar
@@ -34,7 +35,7 @@ In the notes field, it is possible to add content that performs variable substit
 Note that this substitution only occurs when the note is displayed in a chat card, it is not evaluated at any other time.
 
 ## Skills Detail Page
-
+![Skills Tab](https://casualinsight.com/wp-content/uploads/2020/11/FVTT_HM3_Skill_Detail.jpg)
 The skills detail page provides a mechanism for specifying the skill base and mastery level for a skill.
 
 ### Skill Formulas
@@ -83,6 +84,7 @@ Combat skills are described in HârnMaster 3 Skills 18-19. All combat skills are
 Craft skills are described in HârnMaster 3 Skills 13-17. All Craft skills are subject to Universal Penalty.
 
 ### Magic Skills
+![Magic Skills Section](https://casualinsight.com/wp-content/uploads/2020/11/FVTT_HM3_Magic_Skills.jpg)
 HarnMaster has a rich and detailed magic system described in the supplement HarnMaster Magic.  As part of that mechanism, each Shek-Pvar has proficiency in one or more Convocations, which are here treated as skills.  If a character is a Shek-Pvar of the Peleahn convocation, they would have two Magic proficiencies: one for Peleahn, and the other for Neutral (all Shek-Pvar have Neutral proficiency in addition to their primary convocation).
 
 In order to create spells in the [[Esoterics Tab|Actor Esoterics Tab]], you will need to create proficiency in the appropriate convocations here.
