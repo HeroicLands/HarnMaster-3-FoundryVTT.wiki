@@ -31,6 +31,13 @@ Each skill, psionic talent, spell, and ritual invocation has a "Macro" tab in it
 | `speaker` | The "speaker" object (used for sending chat messages) |
 | `character` | The controlled character |
 
+In order to increase ease of use with these types of macros, you can optionally place the following lines at the top of your Item macros:
+
+    const rollResult = args[0];
+    const item = args[1];
+
+Then you can refer to `rollResult` and `item` variables instead of having to remember which array index they are in.
+
 ## Actor Macros
 Each actor has a "Macro" tab.  This tab allows you to enter in a macro that will be run when any of a variety of rolls are made; specifically, Shock Roll, Stumble Roll, or Fumble Roll.
 
@@ -41,6 +48,12 @@ Each actor has a "Macro" tab.  This tab allows you to enter in a macro that will
 | `token` | If the actor is a token on the canvas, this will be non-null |
 | `speaker` | The "speaker" object (used for sending chat messages) |
 | `character` | The controlled character |
+
+In order to increase ease of use with these types of macros, you can optionally place the following lines at the top of your Actor macro:
+
+    const rollResult = args[0];
+
+Then you can refer to the `rollResult` variable instead of having to remember the array index.
 
 ## Post-roll Hook Macros
 Hook macros allow you to specify actions that occur when a particular type of roll occurs, regardless of which actor or item it takes place on.
