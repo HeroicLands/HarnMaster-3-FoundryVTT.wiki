@@ -49,7 +49,6 @@ Each skill, psionic talent, spell, and ritual invocation has a "Macro" tab in it
 | Variable | Description |
 |---|---|
 | `rollResult` | A "rollResult" object (see above) |
-| `rollData` | "Roll Data": The information passed to the roll before the roll was performed
 | `item` | The item that the roll was made for |
 | `actor` | The actor the item belongs to |
 | `token` | If the actor is a token on the canvas, this will be non-null |
@@ -62,7 +61,6 @@ Each actor has a "Macro" tab.  This tab allows you to enter in a macro that will
 | Variable | Description |
 |---|---|
 | `rollResult` | A "rollResult" object (see above) |
-| `rollData` | "Roll Data": The information passed to the roll before the roll was performed
 | `actor` | The actor the roll is happening on |
 | `token` | If the actor is a token on the canvas, this will be non-null |
 | `speaker` | The "speaker" object (used for sending chat messages) |
