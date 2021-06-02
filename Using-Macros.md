@@ -48,16 +48,16 @@ Each skill, psionic talent, spell, and ritual invocation has a "Macro" tab in it
 
 | Variable | Description |
 |---|---|
-| `args[0]` | A "rollResult" object (see above) |
-| `args[1]` | "Roll Data": The information passed to the roll before the roll was performed
-| `args[2]` | The item that the roll was made for |
+| `args[1]` | A "rollResult" object (see above) |
+| `args[2]` | "Roll Data": The information passed to the roll before the roll was performed
+| `args[3]` | The item that the roll was made for |
 | `actor` | The actor the item belongs to |
 
 Note that although the `token`, `speaker`, and `character` variables are automatically provided as well, you should not trust them to be correct for these macros.  Instead, it is recommended to use the following code at the top of your macro instead:
 
-    const rollResult = args[0];
-    const rollData = args[1];
-    const item = args[2];
+    const rollResult = args[2];
+    const rollData = args[2];
+    const item = args[3];
     token = actor?.isToken ? actor.token : null;
     speaker = ChatMessage.getSpeaker({actor: actor, token: token});
     character = game.user.character;
@@ -69,12 +69,9 @@ Each actor has a "Macro" tab.  This tab allows you to enter in a macro that will
 
 | Variable | Description |
 |---|---|
-| `args[0]` | A "rollResult" object (see above) |
-| `args[1]` | "Roll Data": The information passed to the roll before the roll was performed
+| `args[1]` | A "rollResult" object (see above) |
+| `args[2]` | "Roll Data": The information passed to the roll before the roll was performed
 | `actor` | The actor the roll is happening on |
-| `token` | If the actor is a token on the canvas, this will be non-null |
-| `speaker` | The "speaker" object (used for sending chat messages). **NOTE Cautions Below.**|
-| `character` | The controlled character |
 
 Note that although the `token`, `speaker`, and `character` variables are automatically provided as well, you should not trust them to be correct for these macros.  Instead, it is recommended to use the following code at the top of your macro instead:
 
@@ -102,7 +99,7 @@ All hook macros include the following variables:
 
 In addition, hook macros include an `args` variable containing additional information.
 
-| Hook | `args[0]` | `args[1]` | `args[2]` |
+| Hook | `args[1]` | `args[2]` | `args[3]` |
 |---|---|---|---|
 | hm3.onSkillRoll | rollResult | rollData | item |
 | hm3.onSpellRoll | rollResult | rollData | item |
