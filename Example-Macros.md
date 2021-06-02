@@ -1,43 +1,9 @@
 There is a new tab in skills, spells, invocations, and psionics named "Macro".  In this tab are two fields: "Type" (either "script" or "chat") and a textarea where you can type in your code.
 
-As part of your script, you will have access to the following variables:
-```
-actor = the actor who owns your item
-token = If you are a token, the token object for your actor
-speaker = the chat speaker (needed to output subsequent chat messages)
-item = the item where the macro has been defined
-rollResult = an object with the following fields:
-  title: Chat label for Roll,
-  origTarget: Unmodified target value,
-  modifier: Modifier added to origTarget value,
-  modifiedTarget: Final modified target value,
-  rollValue: roll number,
-  isSuccess: is roll successful,
-  isCritical: is roll critical,
-  result: 'MS', 'CS', 'MF', 'CF',
-  description: textual description of roll success or failure,
-  notes: rendered notes
-```
-For instance, to get the SI you would access ```item.data.data.skillIndex```
+Please see [Using Macros] for instructions on the data structures and how to access the arguments passed to the HM Macros.
 
 To find out what an object looks like, use ```console.log(item)```
 
-# HarnMasterItem Object Structure
-* actor
-* data
-  * ItemData
-    * data - map
-      * notes
-      * description
-      * convocation
-      * effectiveMasteryLevel
-      * skillIndex
-      * level
-      * masteryLevel
-      * source
-    * img
-    * name
-    * type
 # Common code snippets
 ## Basic logging
 These commands will log the object parameters to the console (F12) and once in the console, you can expand attributes and explore the objects to find exactly what you need.
@@ -71,77 +37,90 @@ else
 # Sample Macros
 ## Character Sheet - Macro for stumble/fumble/shock
 ```
-const rollResult=args[0];
+const rollResult = args[0];
+token = actor?.isToken ? actor.token : null;
+speaker = ChatMessage.getSpeaker({ actor: actor, token: token });
 if (!rollResult.isSuccess) {
-    switch (rollResult.type) {
-        case "shock":
-            if (!actor.effects.find(m => m.data.label === "Dead")) {
-                const activeEffectData = {
-                    label: "Dead",
-                    icon: "icons/svg/skull.svg",
-                }
-                const result = await ActiveEffect.create(activeEffectData, { parent: actor});
-                result.setFlag("core", "statusId", "dead");
-                result.setFlag("core", "overlay", true);
-                token.combatant.update({ defeated : true });
-            };
-            break;
-        case "stumble": {
-            const ae = actor.effects.find(m => m.data.label === "Restrained");
-            if (ae) {
-                const result = await ae.update({
-                    disabled: false,
-                    duration: {
-                        startTurn: game.combat.data.turn,
-                        startRound: game.combat.data.round,
-                        rounds: 1
-                    }
-                });
-            } else {
-                const activeEffectData = {
-                    label: "Restrained",
-                    icon: "icons/svg/net.svg",
-                    duration: {
-                        startTurn: game.combat.data.turn,
-                        startRound: game.combat.data.round,
-                        rounds: 1
-                    }
-                }
-                const result = await ActiveEffect.create(activeEffectData, { parent: actor });
-                result.setFlag("core", "statusId", "restrain");
-            }
-        };
-            break;
-        case "fumble": {
-            const ae = actor.effects.find(m => m.data.label === "Fumble");
-            if (ae) {
-                const result = await ae.update({
-                    disabled: false,
-                    duration: {
-                        startTurn: game.combat.data.turn,
-                        startRound: game.combat.data.round,
-                        rounds: 1
-                    }
-                })
-            } else {
-                const activeEffectData = {
-                    label: "Fumble",
-                    icon: "icons/commodities/metal/fragments-sword-steel.webp",
-                    duration: {
-                        startTurn: game.combat.data.turn,
-                        startRound: game.combat.data.round,
-                        rounds: 1
-                    },
-                    changes: []
-                }
-                const result = await ActiveEffect.create(activeEffectData, { parent: actor });
-            };
+  switch (rollResult.type) {
+    case "shock":
+      if (!token.actor.effects.find(m => m.data.label === "Dead")) {
+        const activeEffectData = {
+          label: "Dead",
+          icon: "icons/svg/skull.svg",
         }
-            break;
-        default:
-            ui.notifications.warn(`Unknown rollResult type ${rollResult.type}`);
-            break;
+        const result = await ActiveEffect.create(activeEffectData, { parent: token.actor });
+        result.setFlag("core", "statusId", "dead");
+        result.setFlag("core", "overlay", true);
+        token.combatant.update({ defeated: true });
+      };
+      break;
+    case "stumble": {
+      const ae = token.actor.effects.find(m => m.data.label === "Restrained");
+      if (ae) {
+        const result = await ae.update({
+          disabled: false,
+          duration: {
+            startTurn: game.combat.data.turn,
+            startRound: game.combat.data.round,
+            rounds: 1
+          }
+        });
+      } else {
+        const activeEffectData = {
+          label: "Restrained",
+          icon: "icons/svg/net.svg",
+          duration: {
+            startTurn: game.combat.data.turn,
+            startRound: game.combat.data.round,
+            rounds: 1
+          }
+        }
+        const result = await ActiveEffect.create(activeEffectData, { parent: token.actor });
+        result.setFlag("core", "statusId", "restrain");
+      }
+      ChatMessage.create({
+        user: game.user._id,
+        speaker: speaker,
+        content: `<i><b>${speaker.alias}</b> must spend his next movement getting up from prone.</i>`
+      });
+    };
+      break;
+    case "fumble": {
+      const ae = actor.effects.find(m => m.data.label === "Fumble");
+      if (ae) {
+        const result = await ae.update({
+          disabled: false,
+          duration: {
+            startTurn: game.combat.data.turn,
+            startRound: game.combat.data.round,
+            rounds: 1
+          }
+        })
+      } else {
+        const activeEffectData = {
+          label: "Fumble",
+          icon: "icons/commodities/metal/fragments-sword-steel.webp",
+          duration: {
+            startTurn: game.combat.data.turn,
+            startRound: game.combat.data.round,
+            rounds: 1
+          },
+          changes: []
+        }
+        const result = await ActiveEffect.create(activeEffectData, { parent: token.actor });
+      };
+      ChatMessage.create({
+        user: game.user._id,
+        speaker: speaker,
+        content: `<i><b>${speaker.alias}</b> has dropped whatever was held with that limb. To switch weapons or retrieve the dropped weapon will require a <b>grope</b> action. <br/>You may optionally roll 1d6 to determine the hex the weapon was dropped in</i>`
+      });
+
     }
+      break;
+    default:
+      ui.notifications.warn(`Unknown rollResult type ${rollResult.type}`);
+      break;
+  }
 }
 ```
 ## Increase fatigue when casting a spell
@@ -156,7 +135,7 @@ switch (rollResult.result) {
    break;
  case 'MS':
    fatigue = "+1";
-   result = "Mage fine-tunes the form, causing fatigue";
+   result = "Mage fine-tunes the Form, causing fatigue";
    break;
  case 'MF':
    fatigue = "+1";
