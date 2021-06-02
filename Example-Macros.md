@@ -164,6 +164,15 @@ This is the most complex macro. It does several things
 1. Looks for an existing Active Effect on the target named the same as the spell.
 1. Either creates a new Active Effect or re-activates an existing Active Effect.
 ```
+// Fetch standard item macro variables
+console.log(args);
+const rollResult = args[0];
+const item = args[1];
+token = actor?.isToken ? actor.token : null;
+speaker = ChatMessage.getSpeaker({actor: actor, token: token});
+character = game.user.character;
+
+// *****************************************************************************
 // Find the target of the spell - if no target selected, "abort" the spell
 const spellName = rollResult.type.split("-")[1];
 const targets = game.user.targets;
@@ -175,28 +184,29 @@ if (!targets?.size) {
 }
 const targetActor = Array.from(targets)[0].document._actor;
 
+// *****************************************************************************
 // We have a target, proceed with the spell mechanics.
-
 // First, increase the spellcaster's fatigue according to the game's rules
 const spellFatigue = game.macros.find(m => m.name === "Spell Fatigue" && m.data.type === 'script' && !m.hasPlayerOwner); 
 if (spellFatigue) 
-  eval(spellFatigue.data.command); 
+  eval(spellFatigue.data.command);
 else 
   ui.notifications.warn("No GM macro named 'Spell Fatigue' found")
 
+// *****************************************************************************
 // Only proceed if we have a success
 if (rollResult.isSuccess) {
   // Either add 5 or 10 to the ML of the target
   let bonus = 5;
-  if (rollResult.isCritical) bonus = 10;
+  if (rollResult.isCritical) {bonus = 10}
   const changeData = [
         {key: 'data.eph.meleeDMLMod', value: bonus, mode: 2 },
         {key: 'data.eph.meleeAMLMod', value: bonus, mode: 2 }
     ];
 
+  // *****************************************************************************
   // Now find out if this actor already has an Active Effect for this spell.
   const ae = targetActor.effects.find(m => m.data.label === spellName);
-
   if (ae) {
     // update the current active effect
     const result = await ae.update({disabled: false, 
@@ -209,7 +219,7 @@ if (rollResult.isSuccess) {
     // create a new Active Effect
     const activeEffectData = {
       label: spellName,
-      icon:  item.data.img,
+      icon: item.data.img,
       origin: targetActor.uuid,
       duration: {startTurn: game.combat.data.turn,
                  startRound: game.combat.data.round,
