@@ -85,7 +85,7 @@ All hook macros include the following variables:
 | `speaker` | The "speaker" object (used for sending chat messages) |
 | `character` | The controlled character |
 
-In addition, hook macros include an `args` variable containing additional information.
+In addition, some hook macros include an `item` variable referencing the item associated with the roll.
 
 | Hook | Additional information | 
 |---|---|
