@@ -35,127 +35,165 @@ else
   ui.notifications.warn(`No GM macro named ${macroName} found`);
 ```
 # Sample Macros
-## Character Sheet - Macro for stumble/fumble/shock
-```
-const rollResult = args[0];
-token = actor?.isToken ? actor.token : null;
-speaker = ChatMessage.getSpeaker({ actor: actor, token: token });
-if (!rollResult.isSuccess) {
-  switch (rollResult.type) {
-    case "shock":
-      if (!token.actor.effects.find(m => m.data.label === "Dead")) {
-        const activeEffectData = {
-          label: "Dead",
-          icon: "icons/svg/skull.svg",
-        }
-        const result = await ActiveEffect.create(activeEffectData, { parent: token.actor });
-        result.setFlag("core", "statusId", "dead");
-        result.setFlag("core", "overlay", true);
-        token.combatant.update({ defeated: true });
-      };
-      break;
-    case "stumble": {
-      const ae = token.actor.effects.find(m => m.data.label === "Restrained");
-      if (ae) {
-        const result = await ae.update({
-          disabled: false,
-          duration: {
-            startTurn: game.combat.data.turn,
-            startRound: game.combat.data.round,
-            rounds: 1
-          }
-        });
-      } else {
-        const activeEffectData = {
-          label: "Restrained",
-          icon: "icons/svg/net.svg",
-          duration: {
-            startTurn: game.combat.data.turn,
-            startRound: game.combat.data.round,
-            rounds: 1
-          }
-        }
-        const result = await ActiveEffect.create(activeEffectData, { parent: token.actor });
-        result.setFlag("core", "statusId", "restrain");
-      }
-      ChatMessage.create({
-        user: game.user._id,
-        speaker: speaker,
-        content: `<i><b>${speaker.alias}</b> must spend his next movement getting up from prone.</i>`
-      });
-    };
-      break;
-    case "fumble": {
-      const ae = actor.effects.find(m => m.data.label === "Fumble");
-      if (ae) {
-        const result = await ae.update({
-          disabled: false,
-          duration: {
-            startTurn: game.combat.data.turn,
-            startRound: game.combat.data.round,
-            rounds: 1
-          }
-        })
-      } else {
-        const activeEffectData = {
-          label: "Fumble",
-          icon: "icons/commodities/metal/fragments-sword-steel.webp",
-          duration: {
-            startTurn: game.combat.data.turn,
-            startRound: game.combat.data.round,
-            rounds: 1
-          },
-          changes: []
-        }
-        const result = await ActiveEffect.create(activeEffectData, { parent: token.actor });
-      };
-      ChatMessage.create({
-        user: game.user._id,
-        speaker: speaker,
-        content: `<i><b>${speaker.alias}</b> has dropped whatever was held with that limb. To switch weapons or retrieve the dropped weapon will require a <b>grope</b> action. <br/>You may optionally roll 1d6 to determine the hex the weapon was dropped in</i>`
-      });
-
-    }
-      break;
-    default:
-      ui.notifications.warn(`Unknown rollResult type ${rollResult.type}`);
-      break;
-  }
-}
-```
 ## Increase fatigue when casting a spell
 You can define this as a macro called 'Spell Fatigue' - other example macros below will use it.
 Note that you cannot use the 'execute macro' button because 'rollResult' is only defined when called from the HarnMaster system.
 You can adjust this macro to do spell fatigue according to your own house rules. E.g. you can check the spell level with item.level.
 ```
+const rollResult = args[0];
+// Override the token if the actor has token data
+token = actor?.isToken ? actor.token : token;
+speaker = ChatMessage.getSpeaker({ actor: actor, token: token });
+
 switch (rollResult.result) {
- case 'CS':
-   fatigue = "0";
-   result = "Mage creates a perfect Form that costs no fatigue";
-   break;
- case 'MS':
-   fatigue = "+1";
-   result = "Mage fine-tunes the Form, causing fatigue";
-   break;
- case 'MF':
-   fatigue = "+1";
-   result = "Mage creates a Form but it is not suited for the spell. Aborting the spell costs fatigue";
-   break;
- case 'CF':
-   fatigue = "+2";
-   result = "The Principle is summoned into a faulty Form which could not be repaired. Optionally roll on critical spell failure table.";
-   break;
- default:
-   fatigue = "0";
-   result = `Unknown roll result ${rollResult.result}`;
+  case 'CS':
+    fatigue = "0";
+    result = "Mage creates a perfect Form that costs no fatigue";
+    break;
+  case 'MS':
+    fatigue = "+1";
+    result = "Mage fine-tunes the Form, causing fatigue";
+    break;
+  case 'MF':
+    fatigue = "+1";
+    result = "Mage creates a Form but it is not suited for the spell. Aborting the spell costs fatigue";
+    break;
+  case 'CF':
+    fatigue = "+2";
+    result = "The Principle is summoned into a faulty Form which could not be repaired. Optionally roll on critical spell failure table.";
+    break;
+  default:
+    fatigue = "0";
+    result = `Unknown roll result ${rollResult.result}`;
+ }
+  
+ game.hm3.macros.changeFatigue(fatigue);
+ ChatMessage.create({
+     user: game.user._id,
+     speaker: speaker,
+     content: result
+ }, {});
+```
+## Character Sheet - Macro for stumble/fumble/shock
+```
+const rollResult = args[1];
+const rollData = args[2];
+const item = args[3];
+token = actor?.isToken ? actor.token : null;
+speaker = ChatMessage.getSpeaker({actor: actor, token: token});
+character = game.user.character;
+
+if (!rollResult.isSuccess) {
+    switch (rollResult.type) {
+        case "shock":
+            if (!token.actor.effects.find(m => m.data.label === "Dead")) {
+                const activeEffectData = {
+                    label: "Dead",
+                    icon: "icons/svg/skull.svg",
+                }
+                const result = await ActiveEffect.create(activeEffectData, { parent: token.actor});
+                result.setFlag("core", "statusId", "dead");
+                result.setFlag("core", "overlay", true);
+                token.combatant.update({ defeated : true });
+            };
+            break;
+        case "stumble": {
+            const ae = token.actor.effects.find(m => m.data.label === "Restrained");
+            if (ae) {
+                const result = await ae.update({
+                    disabled: false,
+                    duration: {
+                        startTurn: game.combat.data.turn,
+                        startRound: game.combat.data.round,
+                        rounds: 1
+                    }
+                });
+            } else {
+                const activeEffectData = {
+                    label: "Restrained",
+                    icon: "icons/svg/net.svg",
+                    duration: {
+                        startTurn: game.combat.data.turn,
+                        startRound: game.combat.data.round,
+                        rounds: 1
+                    }
+                }
+                const result = await ActiveEffect.create(activeEffectData, { parent: token.actor });
+                result.setFlag("core", "statusId", "restrain");
+            }
+        };
+            break;
+        case "fumble": {
+            const ae = actor.effects.find(m => m.data.label === "Fumble");
+            if (ae) {
+                const result = await ae.update({
+                    disabled: false,
+                    duration: {
+                        startTurn: game.combat.data.turn,
+                        startRound: game.combat.data.round,
+                        rounds: 1
+                    }
+                })
+            } else {
+                const activeEffectData = {
+                    label: "Fumble",
+                    icon: "icons/commodities/metal/fragments-sword-steel.webp",
+                    duration: {
+                        startTurn: game.combat.data.turn,
+                        startRound: game.combat.data.round,
+                        rounds: 1
+                    },
+                    changes: []
+                }
+                const result = await ActiveEffect.create(activeEffectData, { parent: token.actor });
+            };
+        }
+            break;
+        default:
+            ui.notifications.warn(`Unknown rollResult type ${rollResult.type}`);
+            break;
+    }
 }
- 
-game.hm3.macros.changeFatigue(fatigue);
-await ChatMessage.create({
-    user: game.user._id,
-    speaker: speaker,
-    content: result
-}, {});
+```
+# Place a template when casting a spell, template size is based on skill index
+You can explore the options for making a template by placing a template, making it look how you want, then copying the settings to the [MeasuredTemplateData](https://foundryvtt.com/api/data.MeasuredTemplateData.html)
+```
+// Fetch standard item macro variables
+const rollResult = args[0];
+const item = args[1];
+token = actor?.isToken ? actor.token : token;
+speaker = ChatMessage.getSpeaker({actor: actor, token: token});
+character = game.user.character;
+
+// *****************************************************************************
+// Deduct fatigue for spell slinger
+const macroName = "Spell Fatigue";
+const macro = game.macros.find(m => m.name === macroName && m.data.type === 'script' && !m.hasPlayerOwner); 
+if (macro) 
+  eval(macro.data.command); 
+else 
+  ui.notifications.warn(`No GM macro named ${macroName} found`);
+
+// *****************************************************************************
+// Find the target of the spell - if no target selected, select the caster
+const spellName = item.name;
+const targets = game.user.targets;
+console.log(Array.from(targets)[0])
+const targetToken = (targets?.size == 1) ? 
+                    Array.from(targets)[0] : 
+                    token;
+// If successful, set down a template. The width depends on SI
+if (rollResult.isSuccess) {
+  const width = rollResult.isCritical ? 
+                item.data.data.skillIndex*2 : 
+                item.data.data.skillIndex;
+  const foo = await MeasuredTemplate.create({t: "circle", 
+                                             x:targetToken.center.x, 
+                                             y:targetToken.center.y, 
+                                             distance: width, 
+                                             width: 1, 
+                                             angle:0}, {temporary: false});
+}
 ```
 # Magic Sword spell macro
 This is the most complex macro. It does several things
