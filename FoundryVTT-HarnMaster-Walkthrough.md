@@ -63,7 +63,7 @@ This formula indicates:
 Valid ability identifiers are: `@str`, `@sta`, `@dex`, `@agl`, `@int`, `@aur`, `@wil`, `@eye`, `@hrg`, `@sml`, `@voi`, `@cml`, and `@mor`.
 
 ## Combat Tab
-![Skills Tab](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/master/images/help/combat-tab.jpg)
+![Combat Tab](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/master/images/help/combat-tab.jpg)
 
 At the top of the combat tab are a set of combat statistics, as well as clickable items that allow for common die rolls. _Note: Damage roll here is a generic roll, not specific to any weapon; use the weapon-specific damage in preference to this._
 
