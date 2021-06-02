@@ -7,15 +7,16 @@ To find out what an object looks like, use ```console.log(item)```
 # Common code snippets
 ## Basic logging
 These commands will log the object parameters to the console (F12) and once in the console, you can expand attributes and explore the objects to find exactly what you need.
-```
+```javascript
 console.log(actor);
 console.log(token);
 console.log(speaker);
 console.log(item);
 console.log(rollResult);
+console.log(rollData);
 ```
 ## Get the targeted actor
-```
+```javascript
 const targets = game.user.targets;
 if (!targets?.size) {
   ui.notifications.warn(`No targets selected, you must select exactly one target.`);
@@ -40,11 +41,6 @@ You can define this as a macro called 'Spell Fatigue' - other example macros bel
 Note that you cannot use the 'execute macro' button because 'rollResult' is only defined when called from the HarnMaster system.
 You can adjust this macro to do spell fatigue according to your own house rules. E.g. you can check the spell level with item.level.
 ```
-const rollResult = args[0];
-// Override the token if the actor has token data
-token = actor?.isToken ? actor.token : token;
-speaker = ChatMessage.getSpeaker({ actor: actor, token: token });
-
 switch (rollResult.result) {
   case 'CS':
     fatigue = "0";
@@ -76,13 +72,6 @@ switch (rollResult.result) {
 ```
 ## Character Sheet - Macro for stumble/fumble/shock
 ```
-const rollResult = args[1];
-const rollData = args[2];
-const item = args[3];
-token = actor?.isToken ? actor.token : null;
-speaker = ChatMessage.getSpeaker({actor: actor, token: token});
-character = game.user.character;
-
 if (!rollResult.isSuccess) {
     switch (rollResult.type) {
         case "shock":
@@ -158,13 +147,6 @@ if (!rollResult.isSuccess) {
 # Place a template when casting a spell, template size is based on skill index
 You can explore the options for making a template by placing a template, making it look how you want, then copying the settings to the [MeasuredTemplateData](https://foundryvtt.com/api/data.MeasuredTemplateData.html)
 ```
-// Fetch standard item macro variables
-const rollResult = args[0];
-const item = args[1];
-token = actor?.isToken ? actor.token : token;
-speaker = ChatMessage.getSpeaker({actor: actor, token: token});
-character = game.user.character;
-
 // *****************************************************************************
 // Deduct fatigue for spell slinger
 const macroName = "Spell Fatigue";
@@ -202,14 +184,6 @@ This is the most complex macro. It does several things
 1. Looks for an existing Active Effect on the target named the same as the spell.
 1. Either creates a new Active Effect or re-activates an existing Active Effect.
 ```
-// Fetch standard item macro variables
-console.log(args);
-const rollResult = args[0];
-const item = args[1];
-token = actor?.isToken ? actor.token : null;
-speaker = ChatMessage.getSpeaker({actor: actor, token: token});
-character = game.user.character;
-
 // *****************************************************************************
 // Find the target of the spell - if no target selected, "abort" the spell
 const spellName = rollResult.type.split("-")[1];
