@@ -27,7 +27,7 @@ if (!targets?.size) {
 const targetActor = Array.from(targets)[0].document._actor;
 ```
 ## Call a pre-defined macro
-```
+```javascript
 const macroName = "Spell Fatigue";
 const macro = game.macros.find(m => m.name === macroName && m.data.type === 'script' && !m.hasPlayerOwner); 
 if (macro) 
@@ -40,7 +40,7 @@ else
 You can define this as a macro called 'Spell Fatigue' - other example macros below will use it.
 Note that you cannot use the 'execute macro' button because 'rollResult' is only defined when called from the HarnMaster system.
 You can adjust this macro to do spell fatigue according to your own house rules. E.g. you can check the spell level with item.level.
-```
+```javascript
 switch (rollResult.result) {
   case 'CS':
     fatigue = "0";
@@ -71,7 +71,7 @@ switch (rollResult.result) {
  }, {});
 ```
 ## Character Sheet - Macro for stumble/fumble/shock
-```
+```javascript
 if (!rollResult.isSuccess) {
     switch (rollResult.type) {
         case "shock":
@@ -146,7 +146,7 @@ if (!rollResult.isSuccess) {
 ```
 # Place a template when casting a spell, template size is based on skill index
 You can explore the options for making a template by placing a template, making it look how you want, then copying the settings to the [MeasuredTemplateData](https://foundryvtt.com/api/data.MeasuredTemplateData.html)
-```
+```javascript
 // *****************************************************************************
 // Deduct fatigue for spell slinger
 const macroName = "Spell Fatigue";
@@ -183,7 +183,7 @@ This is the most complex macro. It does several things
 1. increases the mage's fatigue according to the Spell Fatigue macro
 1. Looks for an existing Active Effect on the target named the same as the spell.
 1. Either creates a new Active Effect or re-activates an existing Active Effect.
-```
+```javascript
 // *****************************************************************************
 // Find the target of the spell - if no target selected, "abort" the spell
 const spellName = rollResult.type.split("-")[1];
@@ -250,7 +250,7 @@ It does three things:
 1. Calls a GM-owned macro named 'Magic Shield' to apply a Token Magic effect on the currently selected token
 1. Calls TurnAlert to clear the TokenMagic effect (not working)
 
-```
+```javascript
 const spellFatigue = game.macros.find(m => m.name === "Spell Fatigue" && m.data.type === 'script' && !m.hasPlayerOwner); 
 if (spellFatigue) eval(spellFatigue.data.command);
 if (!spellFatigue) console.log("No GM macro named "Spell Fatigue" found")
