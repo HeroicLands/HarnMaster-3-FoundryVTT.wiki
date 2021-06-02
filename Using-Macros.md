@@ -48,40 +48,26 @@ Each skill, psionic talent, spell, and ritual invocation has a "Macro" tab in it
 
 | Variable | Description |
 |---|---|
-| `args[0]` | A "rollResult" object (see above) |
-| `args[1]` | "Roll Data": The information passed to the roll before the roll was performed
-| `args[2]` | The item that the roll was made for |
+| `rollResult` | A "rollResult" object (see above) |
+| `rollData` | "Roll Data": The information passed to the roll before the roll was performed
+| `item` | The item that the roll was made for |
 | `actor` | The actor the item belongs to |
-
-Note that although the `token`, `speaker`, and `character` variables are automatically provided as well, you should not trust them to be correct for these macros.  Instead, it is recommended to use the following code at the top of your macro instead:
-
-    const rollResult = args[0];
-    const rollData = args[1];
-    const item = args[2];
-    token = actor?.isToken ? actor.token : null;
-    speaker = ChatMessage.getSpeaker({actor: actor, token: token});
-    character = game.user.character;
-
-Then you can refer to `rollResult`, `rollData`, and `item` variables instead of having to remember which array index they are in, and `token`, `speaker`, and `character` will all be set correctly.
+| `token` | If the actor is a token on the canvas, this will be non-null |
+| `speaker` | The "speaker" object (used for sending chat messages) |
+| `character` |	The controlled character |
 
 ## Actor Macros
 Each actor has a "Macro" tab.  This tab allows you to enter in a macro that will be run when any of a variety of rolls are made; specifically, Shock Roll, Stumble Roll, or Fumble Roll.
 
 | Variable | Description |
 |---|---|
-| `args[0]` | A "rollResult" object (see above) |
-| `args[1]` | "Roll Data": The information passed to the roll before the roll was performed
+| `rollResult` | A "rollResult" object (see above) |
+| `rollData` | "Roll Data": The information passed to the roll before the roll was performed
 | `actor` | The actor the roll is happening on |
+| `token` | If the actor is a token on the canvas, this will be non-null |
+| `speaker` | The "speaker" object (used for sending chat messages) |
+| `character` |	The controlled character |
 
-Note that although the `token`, `speaker`, and `character` variables are automatically provided as well, you should not trust them to be correct for these macros.  Instead, it is recommended to use the following code at the top of your macro instead:
-
-    const rollResult = args[0];
-    const rollData = args[1];
-    token = actor?.isToken ? actor.token : null;
-    speaker = ChatMessage.getSpeaker({actor: actor, token: token});
-    character = game.user.character;
-
-Then you can refer to `rollResult` and `rollData` variables instead of having to remember which array index they are in, and `token`, `speaker`, and `character` will all be set correctly.
 
 ## Post-roll Hook Macros
 
@@ -92,6 +78,8 @@ In order to create a hook macro, create a new macro with the exact name of the h
 All hook macros include the following variables:
 | Variable | Description |
 |---|---|
+| `rollResult` | A "rollResult" object (see above) |
+| `rollData` | "Roll Data": The information passed to the roll before the roll was performed
 | `actor` | The actor the roll is happening on |
 | `token` | If the actor is a token on the canvas, this will be non-null |
 | `speaker` | The "speaker" object (used for sending chat messages) |
@@ -99,23 +87,23 @@ All hook macros include the following variables:
 
 In addition, hook macros include an `args` variable containing additional information.
 
-| Hook | `args[0]` | `args[1]` | `args[2]` |
-|---|---|---|---|
-| hm3.onSkillRoll | rollResult | rollData | item |
-| hm3.onSpellRoll | rollResult | rollData | item |
-| hm3.onInvocationRoll | rollResult | rollData | item |
-| hm3.onPsionicsRoll | rollResult | rollData | item |
-| hm3.onAbilityRollD6 | rollResult | rollData | |
-| hm3.onAbilityRollD100 | rollResult | rollData | |
-| hm3.onDamageRoll | rollResult | rollData | |
-| hm3.onMissileDamageRoll | rollResult | rollData | |
-| hm3.onWeaponAttackRoll | rollResult | rollData | item |
-| hm3.onWeaponDefendRoll | rollResult | rollData | item |
-| hm3.onMissileAttackRoll | rollResult | rollData | item |
-| hm3.onInjuryRoll | rollResult | rollData | |
-| hm3.onHealingRoll | rollResult | rollData | item |
-| hm3.onDodgeRoll | rollResult | rollData | |
-| hm3.onShockRoll | rollResult | rollData | |
-| hm3.onStumbleRoll | rollResult | rollData | |
-| hm3.onFumbleRoll | rollResult | rollData | |
-| hm3.onDamageRoll | rollResult | rollData | |
+| Hook | Additional information | 
+|---|---|
+| hm3.onSkillRoll | includes `item` |
+| hm3.onSpellRoll | includes `item`  |
+| hm3.onInvocationRoll | includes `item`  | 
+| hm3.onPsionicsRoll | includes `item`  |
+| hm3.onAbilityRollD6 | |
+| hm3.onAbilityRollD100 | |
+| hm3.onDamageRoll | | 
+| hm3.onMissileDamageRoll | |
+| hm3.onWeaponAttackRoll | includes `item`  |
+| hm3.onWeaponDefendRoll | includes `item`  |
+| hm3.onMissileAttackRoll | includes `item`  | 
+| hm3.onInjuryRoll | |
+| hm3.onHealingRoll | includes `item`  | 
+| hm3.onDodgeRoll | |
+| hm3.onShockRoll | |
+| hm3.onStumbleRoll | | 
+| hm3.onFumbleRoll | |
+| hm3.onDamageRoll | |
