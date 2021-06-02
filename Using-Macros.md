@@ -55,7 +55,7 @@ Each skill, psionic talent, spell, and ritual invocation has a "Macro" tab in it
 
 Note that although the `token`, `speaker`, and `character` variables are automatically provided as well, you should not trust them to be correct for these macros.  Instead, it is recommended to use the following code at the top of your macro instead:
 
-    const rollResult = args[2];
+    const rollResult = args[1];
     const rollData = args[2];
     const item = args[3];
     token = actor?.isToken ? actor.token : null;
@@ -75,8 +75,8 @@ Each actor has a "Macro" tab.  This tab allows you to enter in a macro that will
 
 Note that although the `token`, `speaker`, and `character` variables are automatically provided as well, you should not trust them to be correct for these macros.  Instead, it is recommended to use the following code at the top of your macro instead:
 
-    const rollResult = args[0];
-    const rollData = args[1];
+    const rollResult = args[1];
+    const rollData = args[2];
     token = actor?.isToken ? actor.token : null;
     speaker = ChatMessage.getSpeaker({actor: actor, token: token});
     character = game.user.character;
