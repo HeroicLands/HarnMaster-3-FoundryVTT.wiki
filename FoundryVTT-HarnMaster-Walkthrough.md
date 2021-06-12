@@ -60,7 +60,7 @@ This formula indicates:
 * If character has "Aralius" sunsign, add 1
 * Add 3
 
-Valid ability identifiers are: `@str`, `@sta`, `@dex`, `@agl`, `@int`, `@aur`, `@wil`, `@eye`, `@hrg`, `@sml`, `@voi`, `@cml`, and `@mor`.
+Valid ability identifiers are: `@str`, `@sta`, `@dex`, `@agl`, `@int`, `@aur`, `@wil`, `@eye`, `@hrg`, `@sml`, `@voi`, `@cml`, and `@mor`.  If using HMG mode, the following additional identifiers are recognized: `@end`, `@spd`, `@tch`, `@frm` (for Endurance, Speed, Touch, and Frame respectively).
 
 ## Combat Tab
 ![Combat Tab](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/master/images/help/combat-tab.jpg)
