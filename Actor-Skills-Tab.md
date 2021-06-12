@@ -65,7 +65,7 @@ This formula indicates:
 
 (NOTE: Only the highest sunsign modifier will be added, never multiple modifiers.)
 
-Valid ability identifiers are: `@str`, `@sta`, `@dex`, `@agl`, `@int`, `@aur`, `@wil`, `@eye`, `@hrg`, `@sml`, `@voi`, `@cml`, and `@mor`.
+Valid ability identifiers are: `@str`, `@sta`, `@dex`, `@agl`, `@int`, `@aur`, `@wil`, `@eye`, `@hrg`, `@sml`, `@voi`, `@cml`, and `@mor`. If using HMG mode, the following additional identifiers are recognized: `@end`, `@spd`, `@tch`, `@frm` (for Endurance, Speed, Touch, and Frame respectively).
 
 ## Skills Sections
 
