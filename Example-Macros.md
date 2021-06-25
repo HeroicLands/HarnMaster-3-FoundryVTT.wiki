@@ -144,37 +144,54 @@ if (!rollResult.isSuccess) {
     }
 }
 ```
-# Place a template when casting a spell, template size is based on skill index
+# Place a template when casting a spell, angle points to the target.
 You can explore the options for making a template by placing a template, making it look how you want, then copying the settings to the [MeasuredTemplateData](https://foundryvtt.com/api/data.MeasuredTemplateData.html)
 ```javascript
+const spellName = item.name;
+// *****************************************************************************
+// Ensure that the spell slinger is selected
+if (!token) {
+  ui.notifications.warn(`You must select the spell caster, spell ${spellName} aborted.`);
+  return null;
+}
+// *****************************************************************************
+// Find the target of the spell - if no target selected, "abort" the spell
+const targets = game.user.targets;
+if (!targets?.size) {
+  ui.notifications.warn(`No targets selected, you must select exactly one target, spell ${spellName} aborted.`);
+  return null;
+} else if (targets.size > 1) {
+  ui.notifications.warn(`${targets} targets selected, you must select exactly one target, spell ${spellName} aborted.`);
+  return null;
+}
+const targetToken = Array.from(targets)[0];
 // *****************************************************************************
 // Deduct fatigue for spell slinger
 const macroName = "Spell Fatigue";
-const macro = game.macros.find(m => m.name === macroName && m.data.type === 'script' && !m.hasPlayerOwner); 
-if (macro) 
-  eval(macro.data.command); 
-else 
+const macro = game.macros.find(m => m.name === macroName && m.data.type === 'script' && !m.hasPlayerOwner);
+if (macro)
+  eval(macro.data.command);
+else
   ui.notifications.warn(`No GM macro named ${macroName} found`);
 
 // *****************************************************************************
-// Find the target of the spell - if no target selected, select the caster
-const spellName = item.name;
-const targets = game.user.targets;
-console.log(Array.from(targets)[0])
-const targetToken = (targets?.size == 1) ? 
-                    Array.from(targets)[0] : 
-                    token;
-// If successful, set down a template. The width depends on SI
+// If successful, set down a template. The length is SI*5'
 if (rollResult.isSuccess) {
-  const width = rollResult.isCritical ? 
-                item.data.data.skillIndex*2 : 
-                item.data.data.skillIndex;
-  const foo = await MeasuredTemplate.create({t: "circle", 
-                                             x:targetToken.center.x, 
-                                             y:targetToken.center.y, 
-                                             distance: width, 
-                                             width: 1, 
-                                             angle:0}, {temporary: false});
+  const source = token.center;
+  const dest = targetToken.center;
+  const ray = new Ray(source, dest);
+  const length = item.data.data.skillIndex * 5;
+  const data = {
+    t: "ray",
+    user: game.user.id,
+    fillColor: game.user.color,
+    direction: ray.angle * 180 / 3.14,
+    x: source.x,
+    y: source.y,
+    distance: length,
+    width: 5
+  };
+  const template = await MeasuredTemplate.create(data, { temporary: false });
 }
 ```
 # Magic Sword spell macro
