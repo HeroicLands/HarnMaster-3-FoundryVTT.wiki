@@ -41,6 +41,8 @@ You can define this as a macro called 'Spell Fatigue' - other example macros bel
 Note that you cannot use the 'execute macro' button because 'rollResult' is only defined when called from the HarnMaster system.
 You can adjust this macro to do spell fatigue according to your own house rules. E.g. you can check the spell level with item.level.
 ```javascript
+let fatigue = "0:"
+let result = ''
 switch (rollResult.result) {
   case 'CS':
     fatigue = "0";
@@ -63,7 +65,7 @@ switch (rollResult.result) {
     result = `Unknown roll result ${rollResult.result}`;
  }
   
- game.hm3.macros.changeFatigue(fatigue);
+ game.hm3.macros.changeFatigue(fatigue, actor);
  ChatMessage.create({
      user: game.user._id,
      speaker: speaker,
