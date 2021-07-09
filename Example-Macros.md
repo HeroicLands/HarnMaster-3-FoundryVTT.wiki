@@ -39,6 +39,7 @@ else
 ## Macros for hooks
 Create script macros and name them identically to the hook you want to implement, and the macro will be automatically called as part of that hook.
 ### hm3.onSpellRoll
+This script can be customized to however you are doing fatigue for your spell casting. E.g. if you want to treat level 1 spells as not costing fatigue, then you would implement it here (check item.level). This is a macro for the rules as written in HarnMaster.
 ```javascript
 let fatigue = "0:"
 let result = ''
@@ -72,6 +73,7 @@ switch (rollResult.result) {
  }, {});
 ```
 ### hm3.onFumbleRoll
+If the actor fails his/her fumble roll, add an Active Effect that expires after one round to indicate that he/she must spend an action to pick up the weapon dropped or to draw a new weapon.
 ```javascript
 if (!rollResult.isSuccess) {
   const ae = actor.effects.find(m => m.data.label === "Fumble");
@@ -100,6 +102,7 @@ if (!rollResult.isSuccess) {
 }
 ```
 ### hm3.onShockRoll
+If the actor fails their shock roll, set the actor as defeated (will be skipped in the combat tracker) and put a skull over the token. This replicates what happens when you press the skull icon in the combat tracker.
 ```javascript
 if (!rollResult.isSuccess) {
   if (!token.actor.effects.find(m => m.data.label === "Dead")) {
@@ -116,6 +119,7 @@ if (!rollResult.isSuccess) {
 }
 ```
 ### hm3.onStumbleRoll
+If the actor fails their stumble roll, put an AE on the token which reminds the player that next round they have to spend an action to get back up. This AE expires after one round.
 ```javascript
 if (!rollResult.isSuccess) {
   const ae = token.actor.effects.find(m => m.data.label === "Restrained");
@@ -188,7 +192,6 @@ if (rollResult.isSuccess) {
 ## Magic Sword spell macro
 This is the most complex macro. It does several things
 1. checks that you have exactly one token targeted and gets the actor for that token
-1. increases the mage's fatigue according to the Spell Fatigue macro
 1. Looks for an existing Active Effect on the target named the same as the spell.
 1. Either creates a new Active Effect or re-activates an existing Active Effect.
 ```javascript
@@ -245,7 +248,6 @@ if (rollResult.isSuccess) {
 # Token Magic FX spell macro
 This macro relies on Turn Alert which currently isn't working in 0.8, as well as TokenMagic.
 It does three things:
-1. Calls a GM-owned macro named 'Spell Fatigue' to increase the mage's fatigue
 1. Calls a GM-owned macro named 'Magic Shield' to apply a Token Magic effect on the currently selected token
 1. Calls TurnAlert to clear the TokenMagic effect (not working)
 
