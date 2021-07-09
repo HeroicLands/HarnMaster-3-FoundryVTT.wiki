@@ -72,78 +72,111 @@ switch (rollResult.result) {
      content: result
  }, {});
 ```
-## Character Sheet - Macro for stumble/fumble/shock
+# Macros for hooks
+Create script macros and name them identically to the hook you want to implement, and the macro will be automatically called as part of that hook.
+## hm3.onSpellRoll
+```javascript
+let fatigue = "0:"
+let result = ''
+switch (rollResult.result) {
+  case 'CS':
+    fatigue = "0";
+    result = "Mage creates a perfect Form that costs no fatigue";
+    break;
+  case 'MS':
+    fatigue = "+1";
+    result = "Mage fine-tunes the Form, causing fatigue";
+    break;
+  case 'MF':
+    fatigue = "+1";
+    result = "Mage creates a Form but it is not suited for the spell. Aborting the spell costs fatigue";
+    break;
+  case 'CF':
+    fatigue = "+2";
+    result = "The Principle is summoned into a faulty Form which could not be repaired. Optionally roll on critical spell failure table.";
+    break;
+  default:
+    fatigue = "0";
+    result = `Unknown roll result ${rollResult.result}`;
+ }
+  
+ game.hm3.macros.changeFatigue(fatigue, actor);
+ ChatMessage.create({
+     user: game.user._id,
+     speaker: speaker,
+     content: result
+ }, {});
+```
+## hm3.onFumbleRoll
 ```javascript
 if (!rollResult.isSuccess) {
-    switch (rollResult.type) {
-        case "shock":
-            if (!token.actor.effects.find(m => m.data.label === "Dead")) {
-                const activeEffectData = {
-                    label: "Dead",
-                    icon: "icons/svg/skull.svg",
-                }
-                const result = await ActiveEffect.create(activeEffectData, { parent: token.actor});
-                result.setFlag("core", "statusId", "dead");
-                result.setFlag("core", "overlay", true);
-                token.combatant.update({ defeated : true });
-            };
-            break;
-        case "stumble": {
-            const ae = token.actor.effects.find(m => m.data.label === "Restrained");
-            if (ae) {
-                const result = await ae.update({
-                    disabled: false,
-                    duration: {
-                        startTurn: game.combat.data.turn,
-                        startRound: game.combat.data.round,
-                        rounds: 1
-                    }
-                });
-            } else {
-                const activeEffectData = {
-                    label: "Restrained",
-                    icon: "icons/svg/net.svg",
-                    duration: {
-                        startTurn: game.combat.data.turn,
-                        startRound: game.combat.data.round,
-                        rounds: 1
-                    }
-                }
-                const result = await ActiveEffect.create(activeEffectData, { parent: token.actor });
-                result.setFlag("core", "statusId", "restrain");
-            }
-        };
-            break;
-        case "fumble": {
-            const ae = actor.effects.find(m => m.data.label === "Fumble");
-            if (ae) {
-                const result = await ae.update({
-                    disabled: false,
-                    duration: {
-                        startTurn: game.combat.data.turn,
-                        startRound: game.combat.data.round,
-                        rounds: 1
-                    }
-                })
-            } else {
-                const activeEffectData = {
-                    label: "Fumble",
-                    icon: "icons/commodities/metal/fragments-sword-steel.webp",
-                    duration: {
-                        startTurn: game.combat.data.turn,
-                        startRound: game.combat.data.round,
-                        rounds: 1
-                    },
-                    changes: []
-                }
-                const result = await ActiveEffect.create(activeEffectData, { parent: token.actor });
-            };
-        }
-            break;
-        default:
-            ui.notifications.warn(`Unknown rollResult type ${rollResult.type}`);
-            break;
+  const ae = actor.effects.find(m => m.data.label === "Fumble");
+  if (ae) {
+    const result = await ae.update({
+      disabled: false,
+      duration: {
+        startTurn: game.combat.data.turn,
+        startRound: game.combat.data.round,
+        rounds: 1
+      }
+    })
+  } else {
+    const activeEffectData = {
+      label: "Fumble",
+      icon: "icons/commodities/metal/fragments-sword-steel.webp",
+      duration: {
+        startTurn: game.combat.data.turn,
+        startRound: game.combat.data.round,
+        rounds: 1
+      },
+      changes: []
     }
+    const result = await ActiveEffect.create(activeEffectData, { parent: token.actor });
+  };
+}
+```
+## hm3.onShockRoll
+```javascript
+if (!rollResult.isSuccess) {
+  if (!token.actor.effects.find(m => m.data.label === "Dead")) {
+    const activeEffectData = {
+      label: "Dead",
+      icon: "icons/svg/skull.svg",
+    }
+    const result = await ActiveEffect.create(activeEffectData, { parent: token.actor });
+    console.log(result)
+    result.setFlag("core", "statusId", "dead");
+    result.setFlag("core", "overlay", true);
+    token.combatant.update({ defeated: true });
+  };
+}
+```
+## hm3.onStumbleRoll
+```javascript
+if (!rollResult.isSuccess) {
+  const ae = token.actor.effects.find(m => m.data.label === "Restrained");
+  if (ae) {
+    const result = await ae.update({
+      disabled: false,
+      duration: {
+        startTurn: game.combat.data.turn,
+        startRound: game.combat.data.round,
+        rounds: 1
+      }
+    });
+  } else {
+    const activeEffectData = {
+      label: "Restrained",
+      icon: "icons/svg/net.svg",
+      duration: {
+        startTurn: game.combat.data.turn,
+        startRound: game.combat.data.round,
+        rounds: 1
+      }
+    }
+    const result = await ActiveEffect.create(activeEffectData, { parent: token.actor });
+    result.setFlag("core", "statusId", "restrain");
+  }
 }
 ```
 # Place a template when casting a spell, angle points to the target.
@@ -167,14 +200,6 @@ if (!targets?.size) {
   return null;
 }
 const targetToken = Array.from(targets)[0];
-// *****************************************************************************
-// Deduct fatigue for spell slinger
-const macroName = "Spell Fatigue";
-const macro = game.macros.find(m => m.name === macroName && m.data.type === 'script' && !m.hasPlayerOwner);
-if (macro)
-  eval(macro.data.command);
-else
-  ui.notifications.warn(`No GM macro named ${macroName} found`);
 
 // *****************************************************************************
 // If successful, set down a template. The length is SI*5'
@@ -205,7 +230,7 @@ This is the most complex macro. It does several things
 ```javascript
 // *****************************************************************************
 // Find the target of the spell - if no target selected, "abort" the spell
-const spellName = rollResult.type.split("-")[1];
+const spellName = item.name;
 const targets = game.user.targets;
 if (!targets?.size) {
   ui.notifications.warn(`No targets selected, you must select exactly one target, spell ${spellName} aborted.`);
@@ -214,15 +239,6 @@ if (!targets?.size) {
   ui.notifications.warn(`${targets} targets selected, you must select exactly one target, spell ${spellName} aborted.`);
 }
 const targetActor = Array.from(targets)[0].document._actor;
-
-// *****************************************************************************
-// We have a target, proceed with the spell mechanics.
-// First, increase the spellcaster's fatigue according to the game's rules
-const spellFatigue = game.macros.find(m => m.name === "Spell Fatigue" && m.data.type === 'script' && !m.hasPlayerOwner); 
-if (spellFatigue) 
-  eval(spellFatigue.data.command);
-else 
-  ui.notifications.warn("No GM macro named 'Spell Fatigue' found")
 
 // *****************************************************************************
 // Only proceed if we have a success
@@ -270,10 +286,6 @@ It does three things:
 1. Calls TurnAlert to clear the TokenMagic effect (not working)
 
 ```javascript
-const spellFatigue = game.macros.find(m => m.name === "Spell Fatigue" && m.data.type === 'script' && !m.hasPlayerOwner); 
-if (spellFatigue) eval(spellFatigue.data.command);
-if (!spellFatigue) console.log("No GM macro named "Spell Fatigue" found")
-
 if (rollResult.isSuccess) {
   console.log("Creating TokenMagic");
   const magicShield = game.macros.find(m => m.name === "Magic Shield" && m.data.type === 'script' 
