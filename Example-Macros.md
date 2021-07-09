@@ -36,45 +36,9 @@ else
   ui.notifications.warn(`No GM macro named ${macroName} found`);
 ```
 # Sample Macros
-## Increase fatigue when casting a spell
-You can define this as a macro called 'Spell Fatigue' - other example macros below will use it.
-Note that you cannot use the 'execute macro' button because 'rollResult' is only defined when called from the HarnMaster system.
-You can adjust this macro to do spell fatigue according to your own house rules. E.g. you can check the spell level with item.level.
-```javascript
-let fatigue = "0:"
-let result = ''
-switch (rollResult.result) {
-  case 'CS':
-    fatigue = "0";
-    result = "Mage creates a perfect Form that costs no fatigue";
-    break;
-  case 'MS':
-    fatigue = "+1";
-    result = "Mage fine-tunes the Form, causing fatigue";
-    break;
-  case 'MF':
-    fatigue = "+1";
-    result = "Mage creates a Form but it is not suited for the spell. Aborting the spell costs fatigue";
-    break;
-  case 'CF':
-    fatigue = "+2";
-    result = "The Principle is summoned into a faulty Form which could not be repaired. Optionally roll on critical spell failure table.";
-    break;
-  default:
-    fatigue = "0";
-    result = `Unknown roll result ${rollResult.result}`;
- }
-  
- game.hm3.macros.changeFatigue(fatigue, actor);
- ChatMessage.create({
-     user: game.user._id,
-     speaker: speaker,
-     content: result
- }, {});
-```
-# Macros for hooks
+## Macros for hooks
 Create script macros and name them identically to the hook you want to implement, and the macro will be automatically called as part of that hook.
-## hm3.onSpellRoll
+### hm3.onSpellRoll
 ```javascript
 let fatigue = "0:"
 let result = ''
@@ -107,7 +71,7 @@ switch (rollResult.result) {
      content: result
  }, {});
 ```
-## hm3.onFumbleRoll
+### hm3.onFumbleRoll
 ```javascript
 if (!rollResult.isSuccess) {
   const ae = actor.effects.find(m => m.data.label === "Fumble");
@@ -135,7 +99,7 @@ if (!rollResult.isSuccess) {
   };
 }
 ```
-## hm3.onShockRoll
+### hm3.onShockRoll
 ```javascript
 if (!rollResult.isSuccess) {
   if (!token.actor.effects.find(m => m.data.label === "Dead")) {
@@ -151,7 +115,7 @@ if (!rollResult.isSuccess) {
   };
 }
 ```
-## hm3.onStumbleRoll
+### hm3.onStumbleRoll
 ```javascript
 if (!rollResult.isSuccess) {
   const ae = token.actor.effects.find(m => m.data.label === "Restrained");
@@ -179,7 +143,7 @@ if (!rollResult.isSuccess) {
   }
 }
 ```
-# Place a template when casting a spell, angle points to the target.
+## Place a template when casting a spell, angle points to the target.
 You can explore the options for making a template by placing a template, making it look how you want, then copying the settings to the [MeasuredTemplateData](https://foundryvtt.com/api/data.MeasuredTemplateData.html)
 ```javascript
 const spellName = item.name;
@@ -221,7 +185,7 @@ if (rollResult.isSuccess) {
   const template = await MeasuredTemplate.create(data, { temporary: false });
 }
 ```
-# Magic Sword spell macro
+## Magic Sword spell macro
 This is the most complex macro. It does several things
 1. checks that you have exactly one token targeted and gets the actor for that token
 1. increases the mage's fatigue according to the Spell Fatigue macro
