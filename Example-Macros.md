@@ -254,27 +254,31 @@ It does three things:
 1. Calls TurnAlert to clear the TokenMagic effect (not working)
 
 ```javascript
+const spellName = item.name;
 if (rollResult.isSuccess) {
+
   console.log("Creating TokenMagic");
-  const magicShield = game.macros.find(m => m.name === "Magic Shield" && m.data.type === 'script' 
+  const spellFx = game.macros.find(m => m.name === `${spellName} Fx` && m.data.type === 'script' 
 && !m.hasPlayerOwner); 
-  if (magicShield) eval(magicShield.data.command);
-  if (!magicShield) console.log("No GM macro named "Magic Shield" found")
+  if (spellFx) eval(spellFx.data.command);
+  if (!spellFx) console.log(`No GM macro named "${spellName} Fx" found`)
 
   console.log("Creating turn alert");
-  console.log(game.combat.turns);
 // get the turn id of the current combatant
-  const turnId = game.combat.turns.find(turn => turn.token._id === token.data._id)._id;
+  const turnId = game.combat.combatant.id;
   console.log(`turnId: ${turnId}`);
   const roundNumber = 1;
   const roundAbsolute = false;
   const alertData = {
     round: roundNumber,
     roundAbsolute: roundAbsolute,
-    turnId: game.combat.combatant._id,
-    macro: "Remove TokenMagic"
-  }
+    turnId: turnId,
+    macro: "Remove Spell Fx",
+    label: `End of duration for "${spellName}`,
+    message: `The spell ${spellName} cast by ${token.name} has ended`
 
+  }
+console.log(alertData);
   TurnAlert.create(alertData);
 }
 ```
