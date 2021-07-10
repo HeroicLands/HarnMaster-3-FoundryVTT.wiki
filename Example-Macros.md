@@ -204,7 +204,8 @@ if (!targets?.size) {
   ui.notifications.warn(`No targets selected, you must select exactly one target, spell ${spellName} aborted.`);
   return null;
 } else if (targets.size > 1) {
-  ui.notifications.warn(`${targets} targets selected, you must select exactly one target, spell ${spellName} aborted.`);
+  ui.notifications.warn(`${targets.size} targets selected, you must select exactly one target, spell ${spellName} aborted.`);
+  return null;
 }
 const targetActor = Array.from(targets)[0].document._actor;
 
