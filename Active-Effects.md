@@ -94,7 +94,13 @@ In this example, we find an existing Active Effect named "Berserk" on `targetAct
 const ae = targetActor.effects.find(m => m.data.label === "Berserk");
 if (ae) {
     // Enable the Active Effect
-    const result = await ae.update({disabled: false});
+    const result = await ae.update({
+        disabled: false
+        duration: {
+            startTurn: game.combat.data.turn,
+            startRound: game.combat.data.round,
+        }
+    });
     if (result) console.log(`Active Effect Berserk activated!`);
 }
 ``` 
