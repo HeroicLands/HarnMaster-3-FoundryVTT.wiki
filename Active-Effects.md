@@ -64,8 +64,8 @@ This is one of the following values:
 In this example we create a new active effect on actor "`targetActor`" that represents a sort of berserk mode:
 1. Lasts 10 rounds
 2. Reduced sensitivity to injury (only affected by 50% of Injury Levels)
-3. Increase Melee AML by 20%
-4. Decrease Melee DML by 20%
+3. Increase Melee AML by 20
+4. Decrease Melee DML by 20
 
 ```javascript
 const result = await ActiveEffect.create({
