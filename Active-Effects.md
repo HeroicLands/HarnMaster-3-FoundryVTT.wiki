@@ -59,3 +59,42 @@ This is one of the following values:
 | DOWNGRADE | 3 |
 | UPGRADE | 4 |
 | OVERRIDE | 5 |
+
+## Example 1: Create a new Active Effect
+In this example we create a new active effect on actor "`targetActor`" that represents a sort of berserk mode:
+1. Lasts 10 rounds
+2. Reduced sensitivity to injury (only affected by 50% of Injury Levels)
+3. Increase Melee AML by 20%
+4. Decrease Melee DML by 20%
+
+```javascript
+const result = await ActiveEffect.create({
+      label: "Berserk",
+      icon: "systems/hm3/images/icons/svg/beams-aura.svg",
+      origin: targetActor.uuid,
+      duration: {
+          startTurn: game.combat.data.turn,
+          startRound: game.combat.data.round,
+          rounds: 10
+      },
+      changes: [
+        { key: 'data.eph.totalInjuryLevels', value: 0.5, mode: 1 },
+        { key: 'data.eph.meleeDMLMod', value: -20, mode: 2 },
+        { key: 'data.eph.meleeAMLMod', value: 20, mode: 2 }
+    ]
+}, {parent: targetActor});
+if (result) console.log(`Active Effect Berserk created!`);
+```
+
+## Example 2: Enable an existing Active Effect
+
+In this example, we find an existing Active Effect named "Berserk" on `targetActor` and activate it.  If "Berserk" is not found, nothing happens.
+
+```javascript
+const ae = targetActor.effects.find(m => m.data.label === "Berserk");
+if (ae) {
+    // Enable the Active Effect
+    const result = await ae.update({disabled: false});
+    if (result) console.log(`Active Effect Berserk activated!`);
+}
+``` 
