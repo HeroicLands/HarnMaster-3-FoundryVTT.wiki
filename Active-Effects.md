@@ -69,15 +69,15 @@ In this example we create a new active effect on actor "`targetActor`" that repr
 
 ```javascript
 const result = await ActiveEffect.create({
-      label: "Berserk",
-      icon: "systems/hm3/images/icons/svg/beams-aura.svg",
-      origin: targetActor.uuid,
-      duration: {
-          startTurn: game.combat.data.turn,
-          startRound: game.combat.data.round,
-          rounds: 10
-      },
-      changes: [
+    label: "Berserk",
+    icon: "systems/hm3/images/icons/svg/beams-aura.svg",
+    origin: targetActor.uuid,
+    duration: {
+        startTurn: game.combat.data.turn,
+        startRound: game.combat.data.round,
+        rounds: 10
+    },
+    changes: [
         { key: 'data.eph.totalInjuryLevels', value: 0.5, mode: 1 },
         { key: 'data.eph.meleeDMLMod', value: -20, mode: 2 },
         { key: 'data.eph.meleeAMLMod', value: 20, mode: 2 }
