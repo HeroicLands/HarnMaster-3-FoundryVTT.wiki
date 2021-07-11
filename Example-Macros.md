@@ -148,16 +148,38 @@ if (!rollResult.isSuccess) {
   }
 }
 ```
-## Place a template when casting a spell, angle points to the target.
+## Place a circular template when casting a spell.
+You can explore the options for making a template by placing a template, making it look how you want, then copying the settings to the [MeasuredTemplateData](https://foundryvtt.com/api/data.MeasuredTemplateData.html)
+
+```javascript
+//*****************************************************************************
+// Find the target of the spell - if no target selected, select the caster
+const spellName = item.name;
+const targets = game.user.targets;
+console.log(Array.from(targets)[0])
+const targetToken = (targets?.size == 1) ?
+  Array.from(targets)[0] :
+  token;
+// If successful, set down a template. The width depends on SI
+if (rollResult.isSuccess) {
+  const width = rollResult.isCritical ?
+    item.data.data.skillIndex * 2 :
+    item.data.data.skillIndex;
+  const foo = await MeasuredTemplate.create({
+    t: "circle",
+    x: targetToken.center.x,
+    y: targetToken.center.y,
+    distance: width,
+    width: 1,
+    angle: 0
+  }, { temporary: false });
+}
+```
+## Place a template when casting a spell, angle points to the target. Add in Token Fx
 You can explore the options for making a template by placing a template, making it look how you want, then copying the settings to the [MeasuredTemplateData](https://foundryvtt.com/api/data.MeasuredTemplateData.html)
 ```javascript
 const spellName = item.name;
 // *****************************************************************************
-// Ensure that the spell slinger is selected
-if (!token) {
-  ui.notifications.warn(`You must select the spell caster, spell ${spellName} aborted.`);
-  return null;
-}
 // *****************************************************************************
 // Find the target of the spell - if no target selected, "abort" the spell
 const targets = game.user.targets;
@@ -178,14 +200,27 @@ if (rollResult.isSuccess) {
   const ray = new Ray(source, dest);
   const length = item.data.data.skillIndex * 5;
   const data = {
-    t: "ray",
+    t: "cone",
     user: game.user.id,
     fillColor: game.user.color,
     direction: ray.angle * 180 / 3.14,
+    angle: 33,
     x: source.x,
     y: source.y,
     distance: length,
-    width: 5
+    width: 5,
+    flags:
+    {
+      tokenmagic:
+      {
+        options:
+        {
+          tmfxPreset: "Wild Magic",
+          tmfxTint: 0x00FF90,
+          tmfxTextureAlpha: 0.50
+        }
+      }
+    }
   };
   const template = await MeasuredTemplate.create(data, { temporary: false });
 }
