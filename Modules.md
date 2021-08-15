@@ -52,7 +52,7 @@ These modules provide additional Characters and Creatures for use in your campai
 | Name | Project URL | Manifest URL | Description |
 |---|---|---|---|
 | Harn Friends, Foes, and Followers V1 | https://github.com/toastygm/hm3-fffv1 | In App | Provides 144 fully-described characters from Friends, Foes, and Followers V1 |
-| Harn Ensemble of Characters | https://github.com/toastygm/hm-ensemble | In App | Over a thousand characters of various types: guilded, unguilded, nobles, Shek-Pvar, clerics, and Gargun |
+| Harn Ensemble of NPCs | https://github.com/toastygm/hm-ensemble | In App | Over a thousand characters of various types: guilded, unguilded, nobles, Shek-Pvar, clerics, and Gargun |
 | Harn Bestiary | https://github.com/toastygm/hm-bestiary | In App | Creature stats for many different denizens of Harn |
 
 ## Items
