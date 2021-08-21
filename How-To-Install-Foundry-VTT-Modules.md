@@ -1,4 +1,4 @@
-To install these modules:
+To install Foundry VTT modules:
 1. Go to the "Configuration and Setup" screen, then select the "Add-on Modules" tab.
    ![FVTT Add-on Modules](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/pages-master/images/fvtt-add-on-modules.jpg)
 2. Click "Install Module".
