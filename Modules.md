@@ -15,7 +15,7 @@ These modules provide general H&acirc;rn materials and content that can be used 
 These modules provide detailed location information, such as taverns, keeps, manors, etc.  Some of these may be usable with other game systems as well.
 
 
-} [Name](Manifest URL) | Description |
+| Name | Manifest URL | Description |
 |---|---|---|
 | [Harn Standing Bear Inn](https://github.com/toastygm/hm-loc-sbi) | In App | The bustling and famous Standing Bear Inn located in Olokand, kingdom of Kaldor |
 } [Jedes Keep](https://github.com/toastygm/hm-loc-jedes) | In App | The primary settlement of Asolade Hundred, located in the SW of the kingdom of Kaldor |
@@ -28,7 +28,7 @@ These modules provide detailed location information, such as taverns, keeps, man
 
 These modules provide pre-generated adventures that can be used with any game system.
 
-} [Name](Manifest URL) | Description |
+| Name | Manifest URL | Description |
 |---|---|---|
 } [A Shower of Silver]( https://github.com/toastygm/hm-adv-sos) | In App | An introductory murder-mystery adventure for H&acirc;rn, located around Jedes keep in the kingdom of Kaldor |
 } [Bastard Bailiff]( https://github.com/toastygm/hm-adv-bb) | https://raw.githubusercontent.com/toastygm/hm-adv-bb/master/module.json | The bastard half brother of the Earl of Neph has been declared outlaw. Why, and who will find him to claim the substantial reward? |
@@ -42,7 +42,7 @@ These modules provide HârnMaster-specific functionality that modify or extend t
 
 These modules extend the H&acirc;rnMaster core system.
 
-} [Name](Manifest URL) | Description |
+| Name | Manifest URL | Description |
 |---|---|---|
 } [H&acirc;rnMaster Gold](https://github.com/TimoLemburg/hm-gold) | In App | Provides support for H&acirc;rnMaster Gold rules |
 
@@ -50,7 +50,7 @@ These modules extend the H&acirc;rnMaster core system.
 
 These modules provide additional Characters and Creatures for use in your campaigns
 
-} [Name](Manifest URL) | Description |
+| Name | Manifest URL | Description |
 |---|---|---|
 } [Harn Friends, Foes, and Followers V1](https://github.com/toastygm/hm3-fffv1) | In App | Provides 144 fully-described characters from Friends, Foes, and Followers V1 |
 } [Harn Ensemble of NPCs](https://github.com/toastygm/hm-ensemble) | In App | Over a thousand characters of various types: guilded, unguilded, nobles, Shek-Pvar, clerics, and Gargun |
@@ -60,6 +60,6 @@ These modules provide additional Characters and Creatures for use in your campai
 
 These modules provide additional item compendiums to represent gear, skills, spells, invocations, and other items.
 
-} [Name](Manifest URL) | Description |
+| Name | Manifest URL | Description |
 |---|---|---|
 } [Harn Comprehensive Price Lists](https://github.com/toastygm/hm3-cpl) | In App | Hundreds of misc items; if its not here, you don't need it! |
