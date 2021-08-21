@@ -2,6 +2,8 @@ HM3 for Foundry VTT has rich support for extensibility via macros.  Macros are a
 
 In addition, you can create "Hook Macros", which are macros that are not specific to a given character or item, but that get called whenever any character or item performs that type of roll.  Hook Macros allow you to create global actions that occur whenever a given type of roll (e.g., a Shock Roll) occurs without having to enter that macro into each character or item.
 
+See [Example Macros] for some examples of useful macros.
+
 ## The rollResult object
 Whenever there is a dice roll, the results of that dice roll are available via the "rollResult" object.  The format of this object is:
 
