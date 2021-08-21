@@ -1,6 +1,10 @@
-The H&acirc;rnMaster system comes with a number of compendium packs pre-installed providing standard skills, weapons, armor, spells, invocations, and psionics.
+The H&acirc;rnMaster system comes with a number of compendium packs pre-installed providing standard skills, weapons, armor, spells, invocations, and psionics.  But there are also a growing number of additional modules available to extend capabilities and provide ready-made content to use.
 
-The following modules extend H&acirc;rnMaster by providing new items, actors, content, and functionality.
+# Recommended Modules
+
+Discord user Coop has provided a set of recommended modules to make using Foundry VTT more enjoyable (and easier on the GM).  See [Coop's Recommended Modules](https://github.com/scooper4711/HarnMaster-Modules) for all the details.
+
+# Installing Foundry VTT Modules
 
 To install these modules:
 1. Go to the "Configuration and Setup" screen, then select the "Add-on Modules" tab.
