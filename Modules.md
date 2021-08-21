@@ -1,10 +1,12 @@
 The H&acirc;rnMaster system comes with a number of compendium packs pre-installed providing standard skills, weapons, armor, spells, invocations, and psionics.  But there are also a growing number of additional modules available to extend capabilities and provide ready-made content to use.
 
-Need help installing modules?  See [[How To Install Foundry VTT Modules]].
+What is [Foundry VTT](https://foundryvtt.com/)?
 
-Looking for recommendations on modules to improve your Foundry VTT play?  See [Coop's Recommended Modules](https://github.com/scooper4711/HarnMaster-Modules).
+Need help [[installing modules|How To Install Foundry VTT Modules]]?
 
-Coming over from Roll20?  See [Recently Migrated from Roll20 – we’ve got you covered](https://www.foundryvtt-hub.com/fvtt-community/commentary/recently-migrated-from-roll20-weve-got-you-covered/).
+Looking for [recommendations on modules](https://github.com/scooper4711/HarnMaster-Modules) to improve your Foundry VTT play?
+
+[Coming over from Roll20](https://www.foundryvtt-hub.com/fvtt-community/commentary/recently-migrated-from-roll20-weve-got-you-covered/)?
 
 # H&acirc;rn Content Modules
 
