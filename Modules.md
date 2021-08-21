@@ -14,22 +14,8 @@ These modules provide general H&acirc;rn materials and content that can be used 
 
 These modules provide detailed location information, such as taverns, keeps, manors, etc.  Some of these may be usable with other game systems as well.
 
-<style>
-table th:first-of-type {
-    width: 20%;
-}
-table th:nth-of-type(2) {
-    width: 15%;
-}
-table th:nth-of-type(3) {
-    width: 15%;
-}
-table th:nth-of-type(4) {
-    width: 50%;
-}
-</style>
 
-| Name | Project URL | Manifest URL | <div style="width: 25em;">Description</div> |
+| <div style="width: 200px;">Name</div> | Project URL | Manifest URL | <div style="width: 25em;">Description</div> |
 |---|---|---|---|
 | Harn Standing Bear Inn | https://github.com/toastygm/hm-loc-sbi | In App | The bustling and famous Standing Bear Inn located in Olokand, kingdom of Kaldor |
 | Jedes Keep | https://github.com/toastygm/hm-loc-jedes | In App | The primary settlement of Asolade Hundred, located in the SW of the kingdom of Kaldor |
