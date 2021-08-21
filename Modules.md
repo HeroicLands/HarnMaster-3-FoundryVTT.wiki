@@ -36,9 +36,9 @@ These modules provide pre-generated adventures that can be used with any game sy
 
 | Name | Manifest URL | Description |
 |---|---|---|
-| [A Shower of Silver]( https://github.com/toastygm/hm-adv-sos) | In App | An introductory murder-mystery adventure for H&acirc;rn, located around Jedes keep in the kingdom of Kaldor |
-| [Bastard Bailiff]( https://github.com/toastygm/hm-adv-bb) | https://raw.githubusercontent.com/toastygm/hm-adv-bb/master/module.json | The bastard half brother of the Earl of Neph has been declared outlaw. Why, and who will find him to claim the substantial reward? |
-| [Bloody Raven]( https://github.com/toastygm/hm-adv-br) | https://raw.githubusercontent.com/toastygm/hm-adv-br/master/module.json | On a wilderness trail, the characters discover an abandoned Khuzdul (Dwarven) outpost |
+| [A Shower of Silver](https://github.com/toastygm/hm-adv-sos) | In App | An introductory murder-mystery adventure for H&acirc;rn, located around Jedes keep in the kingdom of Kaldor |
+| [Bastard Bailiff](https://github.com/toastygm/hm-adv-bb) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-adv-bb/master/module.json) | The bastard half brother of the Earl of Neph has been declared outlaw. Why, and who will find him to claim the substantial reward? |
+| [Bloody Raven](https://github.com/toastygm/hm-adv-br) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-adv-br/master/module.json) | On a wilderness trail, the characters discover an abandoned Khuzdul (Dwarven) outpost |
 
 # H&acirc;rnMaster Modules
 
