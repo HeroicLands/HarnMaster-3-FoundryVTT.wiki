@@ -12,7 +12,7 @@ To install these modules:
 
 ![Download Module](https://raw.githubusercontent.com/toastygm/HarnMaster-3-FoundryVTT/pages-master/images/module-dnload.jpg)
 
-# H&acird;rn Content Modules
+# H&acirc;rn Content Modules
 
 These modules provide general H&acirc;rn materials and content that can be used with any game system (e.g., H&acirc;rnMaster, D&D5e, GURPS, etc.).
 
