@@ -6,8 +6,8 @@ To install these modules:
 1. Go to the "Configuration and Setup" screen, then select the "Add-on Modules" tab.
 2. Click "Install Module".
 3. If the "Location" below indicates "In App", then you can search for the name of the module and install it directly via the UI. Otherwise, if the "Location" below has "Manifest URL Link", then:
-3. a. Right click on the "Manifest URL Link" and copy the link
-3. b. # Back in the Foundry VTT Install Modules page: paste the URL into the text box at the bottom of the dialog and click "Install".
+   a. Right click on the "Manifest URL Link" and copy the link
+   b. Back in the Foundry VTT Install Modules page paste the URL into the text box at the bottom of the dialog and click "Install".
 
 # Content Modules
 
