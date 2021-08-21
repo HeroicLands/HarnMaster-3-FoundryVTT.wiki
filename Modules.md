@@ -32,7 +32,7 @@ These modules provide pre-generated adventures that can be used with any game sy
 | [Bastard Bailiff](https://github.com/toastygm/hm-adv-bb) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-adv-bb/master/module.json) | The bastard half brother of the Earl of Neph has been declared outlaw. Why, and who will find him to claim the substantial reward? |
 | [Bloody Raven](https://github.com/toastygm/hm-adv-br) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-adv-br/master/module.json) | On a wilderness trail, the characters discover an abandoned Khuzdul (Dwarven) outpost |
 
-# H&acirc;rnMaster Modules
+# H&acirc;rnMaster System Modules
 
 These modules provide HârnMaster-specific functionality that modify or extend the H&acirc;rnMaster system.
 
