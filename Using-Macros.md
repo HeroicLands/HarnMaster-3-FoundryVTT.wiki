@@ -107,3 +107,39 @@ In addition, some hook macros include an `item` variable referencing the item as
 | hm3.onStumbleRoll | | 
 | hm3.onFumbleRoll | |
 | hm3.onDamageRoll | |
+
+# Functions
+
+A number of system capabilities are available as functions so you can automate your use of this system with script macros.  All of these macro functions are avaialable via `game.hm3.macros.<function>`. The following macros are defined:
+
+Function                                       | Description
+-----------------------------------------------|--------------------------
+**skillRoll**(itemName, _noDialog_)            | roll against skill EML
+**castSpellRoll**(itemName, _noDialog_)        | spell casting roll against spell EML
+**invokeRitualRoll**(itemName, _noDialog_)     | ritual invocation roll against invocation EML
+**usePsionicRoll**(itemName, _noDialog_)       | psionic talent roll against talent EML
+**testAbilityD6Roll**(abilityName, _noDialog_) | 3d6 roll against a specific ability
+**testAbilityD100Roll**(ability, _noDialog_)   | 1d100 roll against a specific ability
+**weaponDamageRoll**(itemName)                 | damage roll, using attributes from a particular melee weapon
+**missileDamageRoll**(itemName)                | damage roll, using attributes from a particular missile weapon
+**weaponAttackRoll**(itemName, _noDialog_)     | weapon attack roll, using attributes from a particular melee weapon
+**weaponDefendRoll**(itemName, _noDialog_)     | weapon defend roll, using attributes from a particular melee weapon
+**missileAttackRoll**(itemName)                | missile attack roll, using attributes froma particular missile weapon
+**injuryRoll**()                               | injury roll
+**healingRoll**(itemName, _noDialog_)          | healing roll for the specific injury specified
+**dodgeRoll**(_noDialog_)                        | dodge roll
+**shockRoll**(_noDialog_)                        | shock roll
+**stumbleRoll**(_noDialog_)                      | stumble roll
+**fumbleRoll**(_noDialog_)                       | fumble roll
+**genericDamageRoll**()                        | damage roll not specific to any weapon (you must enter details of the attack)
+**changeMissileQuanity**(missileName, newQty)  | Change missile quantity: +XX to increase, -XX to decrease, XX to change to exact value
+**changeFatigue**(newValue)                    | Change fatigue value: +XX to increase, -XX to decrease, XX to change to exact value
+**setSkillDevelopmentFlag**(skillName)         | Set the flag for a Skill Development Roll (only set, **not** unset)
+**weaponAttack**(weaponName)                   | Initiate melee attack from current combatant against selected token with weapon
+**missileAttack**(missileName)                 | Initiate missile attack from current combatant against selected token with missile
+**weaponAttackResume**(atkTokenId, defTokenId, action, attackAML, attackAim, attackWpnAspect, attackImpactModification)  | Continue attack with defender. "action" can be one of "dodge", "block", "counterstrike", or "ignore".
+
+_itemName_ = name (or id) of the item to affect
+
+_noDialog_ = \[**optional**\] flag whether or not to display dialog; if noDialog is true, all defaults will be used. Note that not all rolls support this, because some require input to operate.
+
