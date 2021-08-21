@@ -4,6 +4,8 @@ Need help installing modules?  See [[How To Install Foundry VTT Modules]].
 
 Looking for recommendations on modules to improve your Foundry VTT play?  See [Coop's Recommended Modules](https://github.com/scooper4711/HarnMaster-Modules).
 
+Coming over from Roll20?  See [Recently Migrated from Roll20 – we’ve got you covered](https://www.foundryvtt-hub.com/fvtt-community/commentary/recently-migrated-from-roll20-weve-got-you-covered/).
+
 # H&acirc;rn Content Modules
 
 These modules provide general H&acirc;rn materials and content that can be used with any game system (e.g., H&acirc;rnMaster, D&D5e, GURPS, etc.).
