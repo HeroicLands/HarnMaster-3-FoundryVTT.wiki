@@ -25,6 +25,7 @@ These modules provide detailed location information, such as taverns, keeps, man
 | [Three Brothers' Barrow](https://www.foundryvtt-hub.com/package/hm-loc-tbb) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-loc-tbb/master/module.json) | A fun location module with a new creature, a cave, and a hidden tomb, suitable for a single session play. |
 | [Charmic Manor](https://github.com/toastygm/hm-loc-charmic) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-loc-charmic/master/module.json) | A relatively new manor with huge potential, it grew very prosperous under its original bailiff. But in recent years, it has become a dark and dangerous place. |
 | [Khuzdul Outpost](https://github.com/toastygm/hm-loc-ko) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-loc-ko/master/module.json) | The ruins of a Khuzdul (Dwarven) abandoned outpost |
+| [Erone Abbey](https://raw.githubusercontent.com/toastygm/hm-loc-erone) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-loc-erone/master/module.json) | One of only two Peonian abbeys in Kaldor, Erone Abbey is widely known as a place of healing and peace, and the waters of its natural hot springs are widely considered therapeutic. |
 
 ## Adventures
 
