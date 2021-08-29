@@ -33,9 +33,11 @@ These modules provide pre-generated adventures that can be used with any game sy
 
 | Name | Manifest URL | Description |
 |---|---|---|
+| [Earl's Progress](https://github.com/toastygm/hm-cpn-earlsprogress) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-cpn-earlsprogress/master/module.json) | The Earl Caldeth leaves his secure fortress and travels across the kingdom with his cavalcade of 60 retainers. Why, and why now? |
 | [A Shower of Silver](https://www.foundryvtt-hub.com/package/hm-adv-sos) | In App | An introductory murder-mystery adventure for H&acirc;rn, located around Jedes keep in the kingdom of Kaldor |
 | [Bastard Bailiff](https://github.com/toastygm/hm-adv-bb) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-adv-bb/master/module.json) | The bastard half brother of the Earl of Neph has been declared outlaw. Why, and who will find him to claim the substantial reward? |
 | [Bloody Raven](https://github.com/toastygm/hm-adv-br) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-adv-br/master/module.json) | On a wilderness trail, the characters discover an abandoned Khuzdul (Dwarven) outpost |
+
 
 # H&acirc;rnMaster System Modules
 
