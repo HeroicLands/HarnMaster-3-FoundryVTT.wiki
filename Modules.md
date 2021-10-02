@@ -27,6 +27,8 @@ These modules provide detailed location information, such as taverns, keeps, man
 | [Khuzdul Outpost](https://github.com/toastygm/hm-loc-ko) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-loc-ko/master/module.json) | The ruins of a Khuzdul (Dwarven) abandoned outpost |
 | [Erone Abbey](https://raw.githubusercontent.com/toastygm/hm-loc-erone) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-loc-erone/master/module.json) | One of only two Peonian abbeys in Kaldor, Erone Abbey is widely known as a place of healing and peace, and the waters of its natural hot springs are widely considered therapeutic. |
 | [Getha Keep](https://raw.githubusercontent.com/toastygm/hm-loc-getha) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-loc-getha/master/module.json) | Fethael Hundred's largest settlement, Getha includes all 5 levels of the keep, two separate multi-story inns, a Halean temple, and details of the village and inhabitants serving the keep. |
+| [Hundholt Manor](https://raw.githubusercontent.com/toastygm/hm-loc-hundholt) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-loc-hundholt/master/module.json) | An important settlement of Fethael Hundred in the Kingdom of Kaldor, Hundholt Manor is a small village on the Silver Way near Getha Keep. |
+| [Lethyl Abbey](https://raw.githubusercontent.com/toastygm/hm-loc-lethyl) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-loc-lethyl/master/module.json) | Lethyl is a prosperous, if slightly rustic, Laranian abbey dedicated to Saint Syrele. It is bordered by the dark Kirsta Forest on the northern border of Fethael Hundred. It is two and a half leagues from the town of Getha and the Silver Way. |
 
 ## Adventures
 
