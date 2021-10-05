@@ -22,13 +22,13 @@ These modules provide detailed location information, such as taverns, keeps, man
 | [Harn Standing Bear Inn](https://www.foundryvtt-hub.com/package/hm-loc-sbi) | In App | The bustling and famous Standing Bear Inn located in Olokand, kingdom of Kaldor |
 | [Jedes Keep](https://www.foundryvtt-hub.com/package/hm-loc-jedes) | In App | The primary settlement of Asolade Hundred, located in the SW of the kingdom of Kaldor |
 | [Chewintin Manor](https://www.foundryvtt-hub.com/package/hm-loc-chewintin) | In App | A prime example of a "£10 tower", Chewintin is located on the frontier of Asolade Hundred, in SW kingdom of Kaldor |
-| [Three Brothers' Barrow](https://www.foundryvtt-hub.com/package/hm-loc-tbb) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-loc-tbb/master/module.json) | A fun location module with a new creature, a cave, and a hidden tomb, suitable for a single session play. |
-| [Charmic Manor](https://github.com/toastygm/hm-loc-charmic) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-loc-charmic/master/module.json) | A relatively new manor with huge potential, it grew very prosperous under its original bailiff. But in recent years, it has become a dark and dangerous place. |
-| [Khuzdul Outpost](https://github.com/toastygm/hm-loc-ko) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-loc-ko/master/module.json) | The ruins of a Khuzdul (Dwarven) abandoned outpost |
-| [Erone Abbey](https://raw.githubusercontent.com/toastygm/hm-loc-erone) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-loc-erone/master/module.json) | One of only two Peonian abbeys in Kaldor, Erone Abbey is widely known as a place of healing and peace, and the waters of its natural hot springs are widely considered therapeutic. |
-| [Getha Keep](https://raw.githubusercontent.com/toastygm/hm-loc-getha) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-loc-getha/master/module.json) | Fethael Hundred's largest settlement, Getha includes all 5 levels of the keep, two separate multi-story inns, a Halean temple, and details of the village and inhabitants serving the keep. |
-| [Hundholt Manor](https://raw.githubusercontent.com/toastygm/hm-loc-hundholt) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-loc-hundholt/master/module.json) | An important settlement of Fethael Hundred in the Kingdom of Kaldor, Hundholt Manor is a small village on the Silver Way near the town of Getha. |
-| [Lethyl Abbey](https://raw.githubusercontent.com/toastygm/hm-loc-lethyl) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-loc-lethyl/master/module.json) | Lethyl is a prosperous, if slightly rustic, Laranian abbey dedicated to Saint Syrele. It is bordered by the dark Kirsta Forest on the northern border of Fethael Hundred. It is two and a half leagues from the town of Getha and the Silver Way. |
+| [Three Brothers' Barrow](https://www.foundryvtt-hub.com/package/hm-loc-tbb) | In App | A fun location module with a new creature, a cave, and a hidden tomb, suitable for a single session play. |
+| [Charmic Manor](https://www.foundryvtt-hub.com/package/hm-loc-charmic) | In App | A relatively new manor with huge potential, it grew very prosperous under its original bailiff. But in recent years, it has become a dark and dangerous place. |
+| [Khuzdul Outpost](https://www.foundryvtt-hub.com/package/hm-loc-ko) | In App | The ruins of a Khuzdul (Dwarven) abandoned outpost |
+| [Erone Abbey](https://www.foundryvtt-hub.com/package/hm-loc-erone) | In App | One of only two Peonian abbeys in Kaldor, Erone Abbey is widely known as a place of healing and peace, and the waters of its natural hot springs are widely considered therapeutic. |
+| [Getha Keep](https://www.foundryvtt-hub.com/package/hm-loc-getha) | In App | Fethael Hundred's largest settlement, Getha includes all 5 levels of the keep, two separate multi-story inns, a Halean temple, and details of the village and inhabitants serving the keep. |
+| [Hundholt Manor](https://www.foundryvtt-hub.com/package/hm-loc-hundholt) | In App | An important settlement of Fethael Hundred in the Kingdom of Kaldor, Hundholt Manor is a small village on the Silver Way near the town of Getha. |
+| [Lethyl Abbey](https://www.foundryvtt-hub.com/package/hm-loc-lethyl) | In App | Lethyl is a prosperous, if slightly rustic, Laranian abbey dedicated to Saint Syrele. It is bordered by the dark Kirsta Forest on the northern border of Fethael Hundred. It is two and a half leagues from the town of Getha and the Silver Way. |
 
 ## Adventures
 
@@ -36,10 +36,10 @@ These modules provide pre-generated adventures that can be used with any game sy
 
 | Name | Manifest URL | Description |
 |---|---|---|
-| [Earl's Progress](https://github.com/toastygm/hm-cpn-earlsprogress) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-cpn-earlsprogress/master/module.json) | The Earl Caldeth leaves his secure fortress and travels across the kingdom with his cavalcade of 60 retainers. Why, and why now? |
+| [Earl's Progress](https://www.foundryvtt-hub.com/package/hm-cpn-earlsprogress) | In App | The Earl Caldeth leaves his secure fortress and travels across the kingdom with his cavalcade of 60 retainers. Why, and why now? |
 | [A Shower of Silver](https://www.foundryvtt-hub.com/package/hm-adv-sos) | In App | An introductory murder-mystery adventure for H&acirc;rn, located around Jedes keep in the kingdom of Kaldor |
-| [Bastard Bailiff](https://github.com/toastygm/hm-adv-bb) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-adv-bb/master/module.json) | The bastard half brother of the Earl of Neph has been declared outlaw. Why, and who will find him to claim the substantial reward? |
-| [Bloody Raven](https://github.com/toastygm/hm-adv-br) | [Manifest URL Link](https://raw.githubusercontent.com/toastygm/hm-adv-br/master/module.json) | On a wilderness trail, the characters discover an abandoned Khuzdul (Dwarven) outpost |
+| [Bastard Bailiff](https://www.foundryvtt-hub.com/package/hm-adv-bb) | In App | The bastard half brother of the Earl of Neph has been declared outlaw. Why, and who will find him to claim the substantial reward? |
+| [Bloody Raven](https://www.foundryvtt-hub.com/package/hm-adv-br) | In App | On a wilderness trail, the characters discover an abandoned Khuzdul (Dwarven) outpost |
 
 
 # H&acirc;rnMaster System Modules
