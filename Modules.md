@@ -14,7 +14,7 @@ These modules provide general H&acirc;rn materials and content that can be used 
 
 ## Locations
 
-These modules provide detailed location information, such as taverns, keeps, manors, etc.  Some of these may be usable with other game systems as well.
+These modules provide detailed location information, such as taverns, keeps, manors, etc.  These can be used with any game system.
 
 
 | Name | Manifest URL | Description | Badges |
@@ -56,7 +56,7 @@ These modules extend the H&acirc;rnMaster core system.
 
 ## Characters and creatures
 
-These modules provide additional Characters and Creatures for use in your campaigns
+These modules provide additional Characters and Creatures for use in your H&acirc;rnMaster campaigns.
 
 | Name | Manifest URL | Description |
 |---|---|---|
@@ -66,7 +66,7 @@ These modules provide additional Characters and Creatures for use in your campai
 
 ## Items
 
-These modules provide additional item compendiums to represent gear, skills, spells, invocations, and other items.
+These modules provide additional H&acirc;rnMaster item compendiums to represent gear, skills, spells, invocations, and other items.
 
 | Name | Manifest URL | Description |
 |---|---|---|
